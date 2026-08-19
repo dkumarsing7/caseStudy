@@ -1,0 +1,181 @@
+             PGM
+
+             /* Compile Display Files                               */
+             CRTDSPF    FILE(deepsing31/LOGINDSPF) +
+                          SRCFILE(deepsing31/TRY2) SRCMBR(LOGINDSPF) +
+                          REPLACE(*YES)
+             MONMSG     MSGID(CPF0000)
+
+             /* Compile Printer Files                               */
+             CRTPRTF    FILE(deepsing31/ADMINPRT) +
+                          SRCFILE(deepsing31/TRY2) SRCMBR(ADMINPRT) +
+                          REPLACE(*YES)
+             MONMSG     MSGID(CPF0000)
+
+             /* Create Journal and Journal Receiver                 */
+             CRTJRNRCV  JRNRCV(deepsing31/JRNRCV1)
+             MONMSG     MSGID(CPF0000)
+
+             CRTJRN     JRN(deepsing31/JRN1) JRNRCV(deepsing31/JRNRCV1)
+             MONMSG     MSGID(CPF0000)
+
+             /* Start Journaling on Physical Files                  */
+             STRJRNPF   FILE(deepsing31/TRANPF) JRN(deepsing31/JRN1) IMAGES(*BOTH)
+             MONMSG     MSGID(CPF0000)
+
+             STRJRNPF   FILE(deepsing31/ACCPF) JRN(deepsing31/JRN1) IMAGES(*BOTH)
+             MONMSG     MSGID(CPF0000)
+
+             STRJRNPF   FILE(deepsing31/CUSTPF) JRN(deepsing31/JRN1) IMAGES(*BOTH)
+             MONMSG     MSGID(CPF0000)
+
+             STRJRNPF   FILE(deepsing31/EMPPF) JRN(deepsing31/JRN1) IMAGES(*BOTH)
+             MONMSG     MSGID(CPF0000)
+
+             STRJRNPF   FILE(deepsing31/USERPF) JRN(deepsing31/JRN1) IMAGES(*BOTH)
+             MONMSG     MSGID(CPF0000)
+
+             /* Compile Modules for Service Programs                */
+             DLTF       FILE(QTEMP/QSQLTEMP1)
+             MONMSG     MSGID(CPF0000)
+
+             CRTSQLRPGI OBJ(deepsing31/AUTHSRV) +
+                          SRCFILE(deepsing31/TRY2) SRCMBR(AUTHSRV) +
+                          OBJTYPE(*MODULE) REPLACE(*YES) DBGVIEW(*SOURCE)
+             MONMSG     MSGID(CPF0000)
+
+             CRTSQLRPGI OBJ(deepsing31/ADMINSRV) +
+                          SRCFILE(deepsing31/TRY2) SRCMBR(ADMINSRV) +
+                          OBJTYPE(*MODULE) REPLACE(*YES) DBGVIEW(*SOURCE)
+             MONMSG     MSGID(CPF0000)
+
+             CRTSQLRPGI OBJ(deepsing31/MGTSRV) +
+                          SRCFILE(deepsing31/TRY2) SRCMBR(MGTSRV) +
+                          OBJTYPE(*MODULE) REPLACE(*YES) DBGVIEW(*SOURCE)
+             MONMSG     MSGID(CPF0000)
+
+             CRTSQLRPGI OBJ(deepsing31/BOFSRV) +
+                          SRCFILE(deepsing31/TRY2) SRCMBR(BOFSRV) +
+                          OBJTYPE(*MODULE) REPLACE(*YES) DBGVIEW(*SOURCE)
+             MONMSG     MSGID(CPF0000)
+
+
+
+             /* Create or Update Service Programs                   */
+
+             /* AUTHSRV */
+             DLTSRVPGM  SRVPGM(deepsing31/AUTHSRV)
+             MONMSG     MSGID(CPF0000)
+             CRTSRVPGM  SRVPGM(deepsing31/AUTHSRV) +
+                          MODULE(deepsing31/AUTHSRV) EXPORT(*ALL)
+             MONMSG     MSGID(CPF0000)
+
+             /* ADMINSRV */
+             DLTSRVPGM  SRVPGM(deepsing31/ADMINSRV)
+             MONMSG     MSGID(CPF0000)
+             CRTSRVPGM  SRVPGM(deepsing31/ADMINSRV) +
+                          MODULE(deepsing31/ADMINSRV) EXPORT(*ALL)
+             MONMSG     MSGID(CPF0000)
+
+             /* MGTSRV */
+             DLTSRVPGM  SRVPGM(deepsing31/MGTSRV)
+             MONMSG     MSGID(CPF0000)
+             CRTSRVPGM  SRVPGM(deepsing31/MGTSRV) +
+                          MODULE(deepsing31/MGTSRV) EXPORT(*ALL)
+             MONMSG     MSGID(CPF0000)
+
+             /* BOFSRV */
+             DLTSRVPGM  SRVPGM(deepsing31/BOFSRV)
+             MONMSG     MSGID(CPF0000)
+             CRTSRVPGM  SRVPGM(deepsing31/BOFSRV) +
+                          MODULE(deepsing31/BOFSRV) EXPORT(*ALL)
+             MONMSG     MSGID(CPF0000)
+
+
+
+             /* Update Binding Directory (BNDDIR1)                  */
+             CRTBNDDIR  BNDDIR(deepsing31/BNDDIR1)
+             MONMSG     MSGID(CPF0000)
+
+             ADDBNDDIRE BNDDIR(deepsing31/BNDDIR1) +
+                          OBJ((deepsing31/AUTHSRV *SRVPGM))
+             MONMSG     MSGID(CPF0000)
+
+             ADDBNDDIRE BNDDIR(deepsing31/BNDDIR1) +
+                          OBJ((deepsing31/ADMINSRV *SRVPGM))
+             MONMSG     MSGID(CPF0000)
+
+             ADDBNDDIRE BNDDIR(deepsing31/BNDDIR1) +
+                          OBJ((deepsing31/MGTSRV *SRVPGM))
+             MONMSG     MSGID(CPF0000)
+
+             ADDBNDDIRE BNDDIR(deepsing31/BNDDIR1) +
+                          OBJ((deepsing31/BOFSRV *SRVPGM))
+             MONMSG     MSGID(CPF0000)
+
+
+
+             /* Compile Main Programs (Binding to BNDDIR1)          */
+             CRTSQLRPGI OBJ(deepsing31/LOGIN1) +
+                          SRCFILE(deepsing31/TRY2) SRCMBR(LOGIN1) +
+                          OBJTYPE(*PGM) REPLACE(*YES) DBGVIEW(*SOURCE)
+             MONMSG     MSGID(CPF0000)
+
+             CRTSQLRPGI OBJ(deepsing31/MENUS) +
+                          SRCFILE(deepsing31/TRY2) SRCMBR(MENUS) +
+                          OBJTYPE(*PGM) REPLACE(*YES) DBGVIEW(*SOURCE)
+             MONMSG     MSGID(CPF0000)
+
+             CRTSQLRPGI OBJ(deepsing31/ADMINEMP) +
+                          SRCFILE(deepsing31/TRY2) SRCMBR(ADMINEMP) +
+                          OBJTYPE(*PGM) REPLACE(*YES) DBGVIEW(*SOURCE)
+             MONMSG     MSGID(CPF0000)
+
+             CRTSQLRPGI OBJ(deepsing31/ADMINUSR) +
+                          SRCFILE(deepsing31/TRY2) SRCMBR(ADMINUSR) +
+                          OBJTYPE(*PGM) REPLACE(*YES) DBGVIEW(*SOURCE)
+             MONMSG     MSGID(CPF0000)
+
+             CRTSQLRPGI OBJ(deepsing31/ADMINAUD) +
+                          SRCFILE(deepsing31/TRY2) SRCMBR(ADMINAUD) +
+                          OBJTYPE(*PGM) REPLACE(*YES) DBGVIEW(*SOURCE)
+             MONMSG     MSGID(CPF0000)
+
+             CRTSQLRPGI OBJ(deepsing31/ADMINRPT) +
+                          SRCFILE(deepsing31/TRY2) SRCMBR(ADMINRPT) +
+                          OBJTYPE(*PGM) REPLACE(*YES) DBGVIEW(*SOURCE)
+             MONMSG     MSGID(CPF0000)
+
+             CRTSQLRPGI OBJ(deepsing31/BOFCUS) +
+                          SRCFILE(deepsing31/TRY2) SRCMBR(BOFCUS) +
+                          OBJTYPE(*PGM) REPLACE(*YES) DBGVIEW(*SOURCE)
+             MONMSG     MSGID(CPF0000)
+
+             CRTSQLRPGI OBJ(deepsing31/BOFACC) +
+                          SRCFILE(deepsing31/TRY2) SRCMBR(BOFACC) +
+                          OBJTYPE(*PGM) REPLACE(*YES) DBGVIEW(*SOURCE)
+             MONMSG     MSGID(CPF0000)
+
+             CRTSQLRPGI OBJ(deepsing31/BOFLON) +
+                          SRCFILE(deepsing31/TRY2) SRCMBR(BOFLON) +
+                          OBJTYPE(*PGM) REPLACE(*YES) DBGVIEW(*SOURCE)
+             MONMSG     MSGID(CPF0000)
+
+             CRTSQLRPGI OBJ(deepsing31/BOFENQ) +
+                          SRCFILE(deepsing31/TRY2) SRCMBR(BOFENQ) +
+                          OBJTYPE(*PGM) REPLACE(*YES) DBGVIEW(*SOURCE)
+             MONMSG     MSGID(CPF0000)
+
+             CRTSQLRPGI OBJ(deepsing31/BOFTRN) +
+                          SRCFILE(deepsing31/TRY2) SRCMBR(BOFTRN) +
+                          OBJTYPE(*PGM) REPLACE(*YES) DBGVIEW(*SOURCE)
+             MONMSG     MSGID(CPF0000)
+
+             SNDPGMMSG  MSG('Build completed successfully!') +
+                          MSGTYPE(*COMP)
+
+             CALL       PGM(deepsing31/LOGIN1)
+
+             ENDPGM
+
+

@@ -1,0 +1,11 @@
+     A          R ACCPFR
+     A            ACCTNO         8A
+     A            CUSTID         8A
+     A            ACCTYP        10A
+     A            BALANCE       10S 2
+     A            ACTOPNDT        L
+     A            ACTSTS         1A
+     A            NOMNAME       30A
+     A            NOMREL        15A
+     A            CRTBY          8A
+     A          K ACCTNO

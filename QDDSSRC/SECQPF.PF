@@ -1,0 +1,6 @@
+     A          R SECQRPF                   TEXT('SECURITY QUESTIONS FILE')
+     A            SECQID         2A         TEXT('SECURITY QUESTION ID')
+     A            SECQUES       60A         TEXT('SECURITY QUESTION')
+     A            SECQSTS        1A         TEXT('STATUS A=ACTIVE I=INACTIVE')
+     A*
+     A          K SECQID

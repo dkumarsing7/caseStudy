@@ -1,0 +1,12 @@
+     A          R TRANPFR
+     A            TRNID          8A
+     A            ACCTNO         8A
+     A            TRNTYP        10A
+     A            TRNAMT        10S 2
+     A            TRNDATE         L
+     A            TRNTIME         T
+     A            EMPID          8A
+     A            TRNREF        20A
+     A            TRNSTS         1A
+     A            AVLBAL        10S 2
+     A          K TRNID

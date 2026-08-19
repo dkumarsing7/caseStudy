@@ -1,0 +1,179 @@
+             PGM
+
+             /* Delete message file if it already exists to recreate it */
+             DLTMSGF    MSGF(deepsing31/BANKMSGF)
+             MONMSG     MSGID(CPF2105) /* Ignore if not found */
+
+             /* Create the Message File */
+             CRTMSGF    MSGF(deepsing31/BANKMSGF) TEXT('Bank +
+                          Application Messages')
+
+             /* ADD ADMIN MESSAGES */
+             ADDMSGD    MSGID(ADM0001) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Invalid option.')
+             ADDMSGD    MSGID(ADM0002) MSGF(deepsing31/BANKMSGF) +
+                          MSG('No records found.')
+             ADDMSGD    MSGID(ADM0003) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Selected option is not ready.')
+             ADDMSGD    MSGID(ADM0004) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Record marked inactive.')
+             ADDMSGD    MSGID(ADM0005) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Field cannot be empty.')
+             ADDMSGD    MSGID(ADM0006) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Process cancelled.')
+             ADDMSGD    MSGID(ADM0007) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Record created successfully.')
+             ADDMSGD    MSGID(ADM0008) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Must contain alphabets only.')
+             ADDMSGD    MSGID(ADM0009) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Phone must be 10 digits and start +
+                          with 6-9.')
+             ADDMSGD    MSGID(ADM0011) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Email address is not valid.')
+             ADDMSGD    MSGID(ADM0012) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Email Address already exists.')
+             ADDMSGD    MSGID(ADM0013) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Aadhaar must be exactly 12 digits.')
+             ADDMSGD    MSGID(ADM0014) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Address has invalid characters.')
+             ADDMSGD    MSGID(ADM0015) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Invalid selection.')
+             ADDMSGD    MSGID(ADM0016) MSGF(DEEPSING31/BANKMSGF) +
+                          MSG('Nothing to Update. Please modify at +
+                          least one field.')
+             ADDMSGD    MSGID(ADM0017) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Record updated successfully.')
+             ADDMSGD    MSGID(ADM0018) MSGF(deepsing31/BANKMSGF) +
+                          MSG('User role can not be empty')
+             ADDMSGD    MSGID(ADM0019) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Status can not be blank.')
+             ADDMSGD    MSGID(ADM0020) MSGF(deepsing31/BANKMSGF) +
+                          MSG('User Role can not be blank.')
+             ADDMSGD    MSGID(ADM0021) MSGF(deepsing31/BANKMSGF) +
+                          MSG('User Status can not be blank.')
+
+             /* New Future Date Message */
+             ADDMSGD    MSGID(ADM0022) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Future date can not be accepted.')
+             ADDMSGD    MSGID(ADM0023) MSGF(DEEPSING31/BANKMSGF) +
+                          MSG('No records found for matching +
+                          criteria.')
+
+             ADDMSGD    MSGID(ADM0024) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Invalid Status (Use A OR I).')
+             ADDMSGD    MSGID(ADM0025) MSGF(deepsing31/BANKMSGF) +
+                          MSG('PAN must be exactly 10 characters.')
+             ADDMSGD    MSGID(ADM0026) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Invalid Date format. Use numbers and +
+                          hyphens.')
+
+             ADDMSGD    MSGID(ADM0027) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Report generated successfully.')
+             ADDMSGD    MSGID(ADM0028) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Only digits are allowed.')
+             ADDMSGD    MSGID(ADM0029) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Email Address contains invalid characters.')
+             ADDMSGD    MSGID(ADM0030) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Email Address cannot contain spaces.')
+             ADDMSGD    MSGID(ADM0031) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Cannot inactivate. Customer has active +
+                          loan(s).')
+             ADDMSGD    MSGID(ADM0032) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Customer already has an account.')
+
+             ADDMSGD    MSGID(ADM0033) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Invalid Date format. Use YYYY-MM-DD.')
+             ADDMSGD    MSGID(ADM0034) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Record is already inactive.')
+             ADDMSGD    MSGID(ADM0035) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Customer must be at least 18 years old.')
+             ADDMSGD    MSGID(ADM0036) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Invalid Date. Enter valid +
+                          date (YYYY-MM-DD).')
+             ADDMSGD    MSGID(ADM0037) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Invalid date format')
+             ADDMSGD    MSGID(ADM0038) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Record deleted successfully.')
+             /* ADD LOGIN MESSAGES */
+             ADDMSGD    MSGID(LGN0001) MSGF(deepsing31/BANKMSGF) +
+                          MSG('User Id can not be blank.')
+             ADDMSGD    MSGID(LGN0002) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Password can not be blank.')
+             ADDMSGD    MSGID(LGN0003) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Please enter a valid ID.')
+             ADDMSGD    MSGID(LGN0004) MSGF(deepsing31/BANKMSGF) +
+                          MSG('User is inactive.')
+             ADDMSGD    MSGID(LGN0005) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Invalid Password.')
+             ADDMSGD    MSGID(LGN0006) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Security Answer can not be blank.')
+             ADDMSGD    MSGID(LGN0007) MSGF(deepsing31/BANKMSGF) +
+                          MSG('New Password can not be blank.')
+             ADDMSGD    MSGID(LGN0008) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Confirm Password can not be blank.')
+             ADDMSGD    MSGID(LGN0009) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Security question inactive or not +
+                          found.')
+             ADDMSGD    MSGID(LGN0010) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Passwords do not match.')
+             ADDMSGD    MSGID(LGN0011) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Enter answer and new password.')
+             ADDMSGD    MSGID(LGN0012) MSGF(deepsing31/BANKMSGF) +
+                          MSG('First-time login. Please use Forget +
+                          option.')
+             ADDMSGD    MSGID(LGN0013) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Password Updated Successfully.')
+             ADDMSGD    MSGID(LGN0014) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Invalid User Role.')
+             ADDMSGD    MSGID(LGN0015) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Role and Designation Mismatch.')
+             ADDMSGD    MSGID(LGN0016) MSGF(deepsing31/BANKMSGF) +
+                          MSG('New password can not be same as +
+                          previous password.')
+             ADDMSGD    MSGID(LGN0017) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Password must be between 8 and 20 +
+                          characters.')
+             ADDMSGD    MSGID(LGN0018) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Password must have an uppercase +
+                          letter, a digit, and a special character.')
+             ADDMSGD    MSGID(LGN0019) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Please select a security question.')
+             ADDMSGD    MSGID(BOF0001) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Account is not active.')
+             ADDMSGD    MSGID(BOF0002) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Account not found.')
+             ADDMSGD    MSGID(BOF0004) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Please enter and load a valid account.')
+             ADDMSGD    MSGID(BOF0005) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Enter a valid amount.')
+             ADDMSGD    MSGID(BOF0006) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Amount must be > 0.')
+             ADDMSGD    MSGID(BOF0007) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Insufficient funds!')
+             ADDMSGD    MSGID(BOF0008) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Transaction is successful.')
+             ADDMSGD    MSGID(BOF0009) MSGF(deepsing31/BANKMSGF) +
+                          MSG('EMI Paid cannot exceed Tenure.')
+             ADDMSGD    MSGID(BOF0010) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Outstanding Amount cannot be negative.')
+             ADDMSGD    MSGID(BOF0011) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Customer or Account is not active.')
+             ADDMSGD    MSGID(BOF0012) MSGF(deepsing31/BANKMSGF) +
+                          MSG('EMI Paid cannot be decreased.')
+             ADDMSGD    MSGID(BOF0013) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Insufficient account balance for EMI.')
+             ADDMSGD    MSGID(BOF0014) MSGF(deepsing31/BANKMSGF) +
+                          MSG('From and To account cannot be same.')
+             ADDMSGD    MSGID(BOF0015) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Loan amount must be at least 10000.')
+             ADDMSGD    MSGID(BOF0016) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Interest Rate must be between 5.00% and +
+                          30.00%.')
+             ADDMSGD    MSGID(BOF0017) MSGF(deepsing31/BANKMSGF) +
+                          MSG('Loan Tenure must be between 6 and 360 +
+                          months.')
+             ENDPGM
+
+
+
+

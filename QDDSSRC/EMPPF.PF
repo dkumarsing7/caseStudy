@@ -1,0 +1,11 @@
+                R EMPPFR
+                  EMPID          8A
+                  EMPNAME       30A
+                  EMPMAIL       50A
+                  EMPPHN        10A
+                  EMPDESG       15A
+                  EMPJOIN         L
+                  EMPSTS         1A
+                  EMPADDR       50A
+                  EMPAADHR      12A
+                K EMPID

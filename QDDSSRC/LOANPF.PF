@@ -1,0 +1,13 @@
+     A          R LOANPFR
+     A            LOANID         8A
+     A            CUSTID         8A
+     A            LOANTYP       10A
+     A            LOANAMT       10S 2
+     A            INTREST       10S 2
+     A            TENURE         3S 0
+     A            EMIAMT        10S 2
+     A            EMIPAID        3S 0
+     A            OUTAMT        10S 2
+     A            LOANSTS        1A
+     A            APPLDT          L
+     A          K LOANID

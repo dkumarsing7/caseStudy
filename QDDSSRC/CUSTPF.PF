@@ -1,0 +1,14 @@
+                R CUSTPFR
+                  CUSTID         8A
+                  CUSNAME       30A
+                  CUSPHN        10A
+                  CUSEMAIL      30A
+                  CUSAADHR      12A
+                  CUSPAN        10A
+                  CUSDOB          L
+                  CUSADDR       30A
+                  CUSCITY       20A
+                  CUSSTS         1A
+                  CRTDATE         L
+                  CRTBY          8A
+                K CUSTID

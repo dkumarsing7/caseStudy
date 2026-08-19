@@ -1,0 +1,13 @@
+import paramiko
+ssh = paramiko.SSHClient()
+ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+ssh.connect('pub400.com', 2222, 'deepsing2', '123456')
+stdin, stdout, stderr = ssh.exec_command("system \"CRTSQLRPGI OBJ(DEEPSING21/MGTSRV) SRCFILE(DEEPSING21/TRY2) SRCMBR(MGTSRV) OBJTYPE(*MODULE) REPLACE(*YES)\"")
+print(stdout.read().decode())
+print(stderr.read().decode())
+stdin, stdout, stderr = ssh.exec_command("system \"CPYSPLF FILE(MGTSRV) TOFILE(DEEPSING21/TRY2) JOB(*) SPLNBR(*LAST) TOMBR(SPLF1) MBROPT(*REPLACE)\"")
+print(stdout.read().decode())
+print(stderr.read().decode())
+sftp = ssh.open_sftp()
+sftp.get('/QSYS.LIB/DEEPSING21.LIB/TRY2.FILE/SPLF1.MBR', 'spool.txt')
+ssh.close()

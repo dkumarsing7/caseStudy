@@ -1,0 +1,2374 @@
+     A*%%TS  SD  20260806  084535  DEEPSING3   REL-V7R5M0  5770-WDS
+     A*%%EC
+     A                                      DSPSIZ(27 132 *DS4)
+     A                                      INDARA
+     A          R MSGSFL                    SFL
+     A*%%TS  SD  20260630  115822  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      SFLMSGRCD(27)
+     A            MSGKEY                    SFLMSGKEY
+     A            SFLPGMQ                   SFLPGMQ
+     A          R MSGCTL                    SFLCTL(MSGSFL)
+     A*%%TS  SD  20260708  124404  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      CA03(03 'Exit')
+     A                                      CA12(12 'Cancel')
+     A                                      CF05(05 'Refresh')
+     A                                      CF08(08 'New Emp Setup')
+     A                                      OVERLAY
+     A  99                                  SFLDSP
+     A                                      SFLDSPCTL
+     A                                      SFLINZ
+     A  98                                  SFLCLR
+     A  99                                  SFLEND
+     A                                      SFLSIZ(0010)
+     A                                      SFLPAG(0001)
+     A            SFLPGMQ                   SFLPGMQ(10)
+     A          R LOGINR
+     A*%%TS  SD  20260806  084535  DEEPSING3   REL-V7R5M0  5770-WDS
+     A                                      CA03(03 'Exit')
+     A                                      CF05(05 'Refresh')
+     A                                      CF09(09 'Forget Password')
+     A                                      OVERLAY
+     A                                  3 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A                                  3  6'Date :'
+     A                                      COLOR(TRQ)
+     A                                  3113'Time :'
+     A                                      COLOR(TRQ)
+     A                                 12 47'User ID        :'
+     A                                      COLOR(WHT)
+     A                                 14 47'Password       :'
+     A                                      COLOR(WHT)
+     A            DUSERID       20A  B 12 66
+     A  21                                  DSPATR(RI)
+     A  21                                  DSPATR(PC)
+     A                                      COLOR(TRQ)
+     A            DPASSWORD     20A  B 14 66
+     A  22                                  DSPATR(PC)
+     A                                      COLOR(TRQ)
+     A                                      DSPATR(ND)
+     A                                  8 62'User Login'
+     A                                      COLOR(YLW)
+     A                                      DSPATR(UL)
+     A                                 20 47'---------'
+     A                                      COLOR(TRQ)
+     A                                  2  6'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      =================='
+     A                                      COLOR(PNK)
+     A            DDATE          8A  O  3 13COLOR(WHT)
+     A            DTIME          8A  O  3120COLOR(WHT)
+     A                                  4  6'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      =================='
+     A                                      COLOR(PNK)
+     A                                 26  4'F3=Exit   F5=Refresh   F9=Forgot P-
+     A                                      assword'
+     A                                      COLOR(BLU)
+     A                                  6 49'Welcome to'
+     A                                      COLOR(WHT)
+     A                                  6 60'Banking Management System'
+     A                                 20 57'Press Enter to Login'
+     A                                 20 78'---------'
+     A                                      COLOR(TRQ)
+     A          R FGTPWD
+     A*%%TS  SD  20260802  122955  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      WINDOW(6 22 18 90)
+     A                                      CF05(05 'Refresh')
+     A                                      CA12(12 'Cancel')
+     A                                      CF04(04 'Prompt')
+     A                                      RTNCSRLOC(&RCD &FLD &POS)
+     A                                      BLINK
+     A                                      OVERLAY
+     A                                      WDWBORDER((*COLOR PNK) (*CHAR '+-+!-
+     A                                      !+-+'))
+     A                                      RMVWDW
+     A                                      USRRSTDSP
+     A            RCD           10A  H
+     A            FLD           10A  H
+     A            POS            4S 0H
+     A                                  2 37'Reset User Password'
+     A                                      DSPATR(HI)
+     A                                      DSPATR(CS)
+     A                                      DSPATR(UL)
+     A                                      COLOR(YLW)
+     A                                  5 19'User ID . . . . . . . :'
+     A                                      COLOR(WHT)
+     A                                  5 60'Press Enter'
+     A                                      COLOR(TRQ)
+     A                                  7 19'Security Question . . :'
+     A                                      COLOR(WHT)
+     A                                  9 19'Answer . . . . . . .  :'
+     A                                      COLOR(WHT)
+     A                                 11 19'New Password . . . .  :'
+     A                                      COLOR(WHT)
+     A                                 12 19'Confirm Password . .  :'
+     A                                      COLOR(WHT)
+     A                                 14 19'Message . . . . . . . :'
+     A                                      COLOR(WHT)
+     A                                 17 19'F5=Refresh   F12=Cancel'
+     A                                      COLOR(BLU)
+     A            FPUSRID        8A  B  5 44
+     A  24                                  DSPATR(RI)
+     A  24                                  DSPATR(PC)
+     A            FPSECQ        47A  B  7 44
+     A  30                                  DSPATR(RI)
+     A  23                                  DSPATR(PC)
+     A                                      DSPATR(PR)
+     A  51                                  DSPATR(ND)
+     A N50                                  DSPATR(UL)
+     A            FPSECANS      30A  B  9 44
+     A  25                                  DSPATR(RI)
+     A  28                                  DSPATR(PC)
+     A  54                                  DSPATR(PR)
+     A  51                                  DSPATR(ND)
+     A            FPNEWPWD      20A  B 11 44
+     A  26                                  DSPATR(RI)
+     A  26                                  DSPATR(PC)
+     A                                      DSPATR(ND)
+     A  52                                  DSPATR(PR)
+     A            FPCFMPWD      20A  B 12 44
+     A  27                                  DSPATR(RI)
+     A  27                                  DSPATR(PC)
+     A                                      DSPATR(ND)
+     A  52                                  DSPATR(PR)
+     A            FPMSG         30A  O 14 44COLOR(RED)
+     A  29                                  DSPATR(RI)
+     A                                  8 76'F4=PROMPT'
+     A                                      COLOR(BLU)
+     A  50                                  DSPATR(ND)
+     A          R ADMIN
+     A*%%TS  SD  20260806  084535  DEEPSING3   REL-V7R5M0  5770-WDS
+     A                                      CA03(03 'Exit')
+     A                                      CF05(05 'Refresh')
+     A                                      CF08(08 'New Emp Setup')
+     A                                      OVERLAY
+     A                                  1  5'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ===================='
+     A                                      COLOR(PNK)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A                                  4  5'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ===================='
+     A                                      COLOR(PNK)
+     A                                  9 51'Type Choice, Press Enter'
+     A                                      COLOR(BLU)
+     A                                 23 40'Selection ===>'
+     A                                      COLOR(WHT)
+     A                                  3  5'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3106'Employee Id  :'
+     A                                      COLOR(WHT)
+     A            DUSER         20A  O  3 20
+     A            DEMP           8A  O  3121
+     A            DTIME          8A  O  2121COLOR(TRQ)
+     A            DDATE          8A  O  2 20COLOR(TRQ)
+     A            DTITLE        25A  O  3 54COLOR(YLW)
+     A            DFTR         124A  O 26  3COLOR(BLU)
+     A            D1            30A  O 11 53
+     A            D2            30A  O 13 53
+     A            D3            30A  O 15 53
+     A            D4            30A  O 17 53
+     A            D5            30A  O 19 53
+     A            DSELECTION     2A  B 23 55
+     A  90                                  DSPATR(RI)
+     A  90                                  DSPATR(PC)
+     A                                  2  5'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2114'Time :'
+     A                                      COLOR(WHT)
+     A          R ADM1SFL                   SFL
+     A*%%TS  SD  20260722  123032  deepsing3   REL-V7R5M0  5770-WDS
+     A  94                                  SFLNXTCHG
+     A            EMPNAME   R        O 13 38REFFLD(EMPNAME EMPPF)
+     A  82                                  COLOR(PNK)
+     A            SFLRRN         4S 0H
+     A            DOPT           1A  B 13  7
+     A  88                                  DSPATR(PC)
+     A  95                                  DSPATR(RI)
+     A            USRID     R        O 13 13REFFLD(USRID USERPF)
+     A  81                                  COLOR(PNK)
+     A            EMPID     R        O 13 24REFFLD(EMPID USERPF)
+     A  86                                  COLOR(PNK)
+     A            USRROLE   R        O 13 82REFFLD(USRROLE USERPF)
+     A  87                                  COLOR(PNK)
+     A            USRSTS    R        O 13 74REFFLD(USRSTS USERPF)
+     A  83                                  COLOR(YLW)
+     A  84                                  COLOR(RED)
+     A            USRLGNDT  R        O 13100REFFLD(USRLGNDT USERPF)
+     A            USRCRTBY  R        O 13118REFFLD(USRCRTBY USERPF)
+     A*         R ADM1CTL                   SFLCTL(ADM1SFL)
+     A          R ADM1CTL                   SFLCTL(ADM1SFL)
+     A*%%TS  SD  20260727  085448  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0010)
+     A                                      CA03(03 'Exit')
+     A                                      CF05(05 'Refresh')
+     A                                      CF08(08 'Filter')
+     A                                      OVERLAY
+     A                                      SFLCSRRRN(&CURPOS)
+     A  92                                  SFLDSP
+     A  93                                  SFLDSPCTL
+     A  90                                  SFLCLR
+     A  91                                  SFLEND(*MORE)
+     A            CSRRRN         4S 0H      SFLRCDNBR(CURSOR)
+     A            CURPOS         5S 0H
+     A                                  1  5'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ===================='
+     A                                      COLOR(PNK)
+     A            DDATE          8A  O  2 20COLOR(TRQ)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A            DTIME          8A  O  2121COLOR(TRQ)
+     A                                  3  5'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3106'Employee Id  :'
+     A                                      COLOR(WHT)
+     A                                  4  5'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ===================='
+     A                                      COLOR(PNK)
+     A            DUSERID       20A  O  3 20
+     A            DEMP           8A  O  3121
+     A            DTITLE        25A  O  3 54COLOR(YLW)
+     A                                  6  6'Type options, press Enter.'
+     A                                      COLOR(BLU)
+     A                                  7  8'2=Edit    4=Inactive    5=Display'
+     A                                      COLOR(BLU)
+     A                                 10  6'Opt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                 10 24'Employee Id'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                 10 38'Employee Name'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                 10 72'Status'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A            DF_USRID       8A  B 11 13COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  41                                  DSPATR(RI)
+     A            DF_EMPNAME    30A  B 11 38COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  43                                  DSPATR(RI)
+     A                                  2  5'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2114'Time :'
+     A                                      COLOR(WHT)
+     A                                 10 13'User Id'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A            DF_EMPID       8A  B 11 24COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  42                                  DSPATR(RI)
+     A            DF_ROLE       12A  B 11 82COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  44                                  DSPATR(RI)
+     A                                 10 82'User Role'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                 10100'Last Login Date'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                 10118'Created By'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A          R ADM1DSP
+     A*%%TS  SD  20260727  085448  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      CA03(03 'Exit')
+     A                                      CF04(04 'Prompt')
+     A                                      CA12(12 'Cancel')
+     A                                      CF05(05 'Refresh')
+     A                                      RTNCSRLOC(&RCD &FLD &POS)
+     A                                      OVERLAY
+     A            RCD           10A  H
+     A            FLD           10A  H
+     A            POS            4S 0H
+     A                                  1  5'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ===================='
+     A                                      COLOR(PNK)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A                                  4  5'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ===================='
+     A                                      COLOR(PNK)
+     A                                  3  5'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3106'Employee Id  :'
+     A                                      COLOR(WHT)
+     A            DUSERID       20A  O  3 20
+     A            DEMP           8A  O  3121
+     A            DTIME          8A  O  2121COLOR(TRQ)
+     A            DDATE          8A  O  2 20COLOR(TRQ)
+     A            DTITLE        25A  O  3 54COLOR(YLW)
+     A            DSUBTITLE     25A  O  7 54COLOR(TRQ)
+     A                                      DSPATR(UL)
+     A                                 15 22'EMPLOYEE ID . . . . :'
+     A                                      COLOR(WHT)
+     A                                 19 22'STATUS. . . . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2  5'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2114'Time :'
+     A                                      COLOR(WHT)
+     A                                 13 22'USER ID . . . . . . :'
+     A                                      COLOR(WHT)
+     A                                 17 22'USER ROLE . . . . . :'
+     A                                      COLOR(WHT)
+     A                                 13 73'USER LOGIN DATE. . . . . :'
+     A                                      COLOR(WHT)
+     A                                 15 73'USER LOGIN TIME. . . . . :'
+     A                                      COLOR(WHT)
+     A                                 19 73'USER CREATED BY. . . . . :'
+     A                                      COLOR(WHT)
+     A                                 17 73'USER CREATE DATE . . . . :'
+     A                                      COLOR(WHT)
+     A            USRID     R        O 13 45REFFLD(USRID USERPF)
+     A            EMPID     R        B 15 45REFFLD(EMPID USERPF)
+     A  85                                  DSPATR(PR)
+     A N85                                  DSPATR(UL)
+     A            USRROLE   R        B 17 45REFFLD(USRROLE USERPF)
+     A N85                                  DSPATR(UL)
+     A                                      DSPATR(PR)
+     A  24                                  DSPATR(PC)
+     A  38                                  DSPATR(RI)
+     A  87                             17 61'F4=Prompt'
+     A  87                                  COLOR(BLU)
+     A N89N65     RDUSRSTS       2Y 0B 19 45SNGCHCFLD
+     A                                      CHOICE(1 'Active')
+     A                                      CHOICE(2 'Inactive')
+     A            DSPRDUSR       8A  O 19 45
+     A N89N65                               DSPATR(ND)
+
+     A            USRLGNDT  R        O 13101REFFLD(USRLGNDT USERPF)
+     A            USRLGNTM  R        O 15101REFFLD(USRLGNTM USERPF)
+     A            USRCRTDT  R        O 17101REFFLD(USRCRTDT USERPF)
+     A            USRCRTBY  R        O 19101REFFLD(USRCRTBY USERPF)
+     A  65                             10 22'KINDLY NOTE YOUR USER ID FOR LOGIN'
+     A                                      COLOR(RED)
+     A          R ADM2SFL                   SFL
+     A*%%TS  SD  20260707  114246  deepsing3   REL-V7R5M0  5770-WDS
+     A  94                                  SFLNXTCHG
+     A            EMPID     R        O 13 11REFFLD(EMPID EMPPF)
+     A  81                                  COLOR(PNK)
+     A            EMPNAME   R        O 13 26REFFLD(EMPNAME EMPPF)
+     A  82                                  COLOR(PNK)
+     A            EMPSTS    R        O 13 62REFFLD(EMPSTS EMPPF)
+     A  83                                  COLOR(YLW)
+     A  84                                  COLOR(RED)
+     A            EMPPHN    R        O 13 69REFFLD(EMPPHN EMPPF)
+     A            EMPDESG   R        O 13 85REFFLD(EMPDESG EMPPF)
+     A  87                                  COLOR(PNK)
+     A            EMPJOIN   R        O 13103REFFLD(EMPJOIN EMPPF)
+     A            EMPAADHR  R        O 13116REFFLD(EMPAADHR EMPPF)
+     A            SFLRRN         4S 0H
+     A            DOPT           1A  B 13  7
+     A  88                                  DSPATR(PC)
+     A  95                                  DSPATR(RI)
+     A*
+     A          R ADM2CTL                   SFLCTL(ADM2SFL)
+     A*%%TS  SD  20260721  054024  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0010)
+     A                                      CA03(03 'Exit')
+     A                                      CF05(05 'Refresh')
+     A                                      CF06(06 'Add')
+     A                                      CF08(08 'Filter')
+     A                                      OVERLAY
+     A                                      SFLCSRRRN(&CURPOS)
+     A  92                                  SFLDSP
+     A  93                                  SFLDSPCTL
+     A  90                                  SFLCLR
+     A  91                                  SFLEND(*MORE)
+     A            CSRRRN         4S 0H      SFLRCDNBR(CURSOR)
+     A            CURPOS         5S 0H
+     A                                  1  5'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ===================='
+     A                                      COLOR(PNK)
+     A            DDATE          8A  O  2 20  COLOR(TRQ)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A            DTIME          8A  O  2121  COLOR(TRQ)
+     A                                  3  5'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3106'Employee Id  :'
+     A                                      COLOR(WHT)
+     A                                  4  5'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ===================='
+     A                                      COLOR(PNK)
+     A            DUSERID       20A  O  3 20
+     A            DEMP           8A  O  3121
+     A            DTITLE        25A  O  3 54  COLOR(YLW)
+     A                                  6  6'Type options, press Enter.'
+     A                                      COLOR(BLU)
+     A                                  7  8'2=Edit    4=Inactive    5=Display'
+     A                                      COLOR(BLU)
+     A                                 10  6'Opt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                 10 11'Employee Id'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                 10 26'Employee Name'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                 10 59'Status'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                 10 69'Mobile Number  '
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                 10 85'Designation'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                 10 97'     '
+     A                                 10103'Join Date'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                 10113' '
+     A                                 10116'Emp Aadhaar'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A            DF_EMPID       8A  B 11 11  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  41                                  DSPATR(RI)
+     A            DF_EMPNAME    30A  B 11 26  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  42                                  DSPATR(RI)
+     A            DF_DESG       20A  B 11 85  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  43                                  DSPATR(RI)
+     A                                  2  5'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2114'Time :'
+     A                                      COLOR(WHT)
+     A          R ADM2DSP
+     A*%%TS  SD  20260730  070550  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      CA03(03 'Exit')
+     A                                      CA12(12 'Cancel')
+     A                                      CF04(04 'Prompt')
+     A                                      CF05(05 'Refresh')
+     A                                      RTNCSRLOC(&RCD &FLD &POS)
+     A                                      CSRLOC(CSRROW     CSRCOL)
+     A                                      OVERLAY
+     A            RCD           10A  H
+     A            FLD           10A  H
+     A            POS            4S 0H
+     A            CSRROW         3S 0H
+     A            CSRCOL         3S 0H
+     A                                  1  5'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ===================='
+     A                                      COLOR(PNK)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A                                  4  5'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ===================='
+     A                                      COLOR(PNK)
+     A                                  3  5'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3106'Employee Id  :'
+     A                                      COLOR(WHT)
+     A            DUSERID       20A  O  3 20
+     A            DEMP           8A  O  3121
+     A            DTIME          8A  O  2121COLOR(TRQ)
+     A            DDATE          8A  O  2 20COLOR(TRQ)
+     A            DTITLE        25A  O  3 54COLOR(YLW)
+     A            DSUBTITLE     25A  O  7 54COLOR(TRQ)
+     A                                      DSPATR(UL)
+     A                                 12 16'EMPID . . . :'
+     A                                      COLOR(WHT)
+     A                                 18 67'PHONE NO . . :'
+     A                                      COLOR(WHT)
+     A                                 14 16'NAME. . . . :'
+     A                                      COLOR(WHT)
+     A                                 14 67'G-MAIL . . . :'
+     A                                      COLOR(WHT)
+     A                                 16 16'DESIGNATION :'
+     A                                      COLOR(WHT)
+     A                                 16 67'JOIN DATE. . :'
+     A                                      COLOR(WHT)
+     A                                 18 16'STATUS. . . :'
+     A                                      COLOR(WHT)
+     A                                 20 67'AADHAAR NO . :'
+     A                                      COLOR(WHT)
+     A                                 21 16'ADDRESS . . :'
+     A                                      COLOR(WHT)
+     A            EMPID     R        O 12 31REFFLD(EMPID EMPPF)
+     A            EMPPHN    R        B 18 83REFFLD(EMPPHN EMPPF)
+     A  89                                  DSPATR(PR)
+     A N89                                  DSPATR(UL)
+     A  33                                  DSPATR(RI)
+     A  33                                  DSPATR(PC)
+     A            EMPNAME   R        B 14 31REFFLD(EMPNAME EMPPF)
+     A  89                                  DSPATR(PR)
+     A N89                                  DSPATR(UL)
+     A  31                                  DSPATR(RI)
+     A  31
+     AO 40                                  DSPATR(PC)
+     A            EMPMAIL   R        B 14 83REFFLD(EMPMAIL EMPPF)
+     A  89                                  DSPATR(PR)
+     A N89                                  DSPATR(UL)
+     A  34                                  DSPATR(RI)
+     A  34                                  DSPATR(PC)
+     A            EMPDESG   R        B 16 31REFFLD(EMPDESG EMPPF)
+     A N85                                  DSPATR(UL)
+     A                                      DSPATR(PR)
+     A  32                                  DSPATR(RI)
+     A  32                                  DSPATR(PC)
+     A  87                             16 50'F4=Prompt'
+     A  87                                  COLOR(BLU)
+     A            EMPJOIN   R        B 16 83REFFLD(EMPJOIN EMPPF)
+     A  85
+     AO 89                                  DSPATR(PR)
+     A N85N89                               DSPATR(UL)
+     A  37                                  DSPATR(RI)
+     A  37                                  DSPATR(PC)
+     A            EMPAADHR  R        B 20 83REFFLD(EMPAADHR EMPPF)
+     A  89                                  DSPATR(PR)
+     A N89                                  DSPATR(UL)
+     A  35                                  DSPATR(RI)
+     A  35                                  DSPATR(PC)
+     A N89N65     RDEMPSTS       2Y 0B 18 31SNGCHCFLD
+     A                                      CHOICE(1 'Active')
+     A                                      CHOICE(2 'Inactive')
+     A            DSPRDEMP       8A  O 18 31
+     A N89N65                               DSPATR(ND)
+     A            EMPADDR   R        B 21 31REFFLD(EMPADDR EMPPF)
+     A  89                                  DSPATR(PR)
+     A N89                                  DSPATR(UL)
+     A  36                                  DSPATR(RI)
+     A  36                                  DSPATR(PC)
+     A                                  2  5'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2114'Time :'
+     A                                      COLOR(WHT)
+     A          R COMFTR
+     A*%%TS  SD  20260806  084535  DEEPSING3   REL-V7R5M0  5770-WDS
+     A                                      OVERLAY
+     A            DCOMFTR      124A  O 26  2COLOR(BLU)
+     A          R IACSFL                    SFL
+     A*%%TS  SD  20260709  154922  deepsing3   REL-V7R5M0  5770-WDS
+     A            IACID          8A  O 11 21
+     A            IACNAME       30A  O 11 35
+     A            IACSTS         1A  O 11 71
+     A            IACROLE       20A  O 11 80
+     A          R INACTL                    SFLCTL(IACSFL)
+     A*%%TS  SD  20260727  085448  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0010)
+     A                                      CA03(03 'Exit')
+     A                                      CA12(12 'Cancel')
+     A                                      OVERLAY
+     A  42                                  SFLDSP
+     A  43                                  SFLDSPCTL
+     A  40                                  SFLCLR
+     A  41                                  SFLEND(*MORE)
+     A                                  1 57'Confirmation Window'
+     A                                      COLOR(WHT)
+     A                                  3 21'File  . . . . . . . :'
+     A                                      COLOR(WHT)
+     A                                  4 23'Library . . . . . :'
+     A                                      COLOR(WHT)
+     A                                  6 21'Press Enter to confirm your choice-
+     A                                      s for Delete.'
+     A                                      COLOR(BLU)
+     A                                  7 21'Press F12=Cancel to return to chan-
+     A                                      ge your choices.'
+     A                                      COLOR(BLU)
+     A            DFILE         10A  O  3 45
+     A            DLIB          10A  O  4 47
+     A            ICTHDG        80A  O  9 21COLOR(WHT)
+     A          R F4WDW
+     A*%%TS  SD  20260715  070848  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      WINDOW(7 35 15 50)
+     A                                 13  5'F3=EXIT   F5=REFRESH   F12=CANCEL'
+     A                                      COLOR(BLU)
+     A            F4ERR         19A  O 14 10  COLOR(RED)
+     A                                      DSPATR(UL)
+     A                                 14  5'Msg:'
+     A          R F4SFL                     SFL
+     A  94                                  SFLNXTCHG
+     A*%%TS  SD  20260714  180541  deepsing3   REL-V7R5M0  5770-WDS
+     A            ROPTION        1A  B  6  7
+     A  95                                  DSPATR(RI)
+     A  95                                  DSPATR(PC)
+     A            RCMNFLD       30A  O  6 13
+     A          R F4CTL                     SFLCTL(F4SFL)
+     A*%%TS  SD  20260715  070848  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(0015)
+     A                                      SFLPAG(0006)
+     A                                      WINDOW(F4WDW)
+     A                                      CA03(03 'Exit')
+     A                                      CF05(05 'Refresh')
+     A                                      CA12(12 'Cancel')
+     A                                      OVERLAY
+     A  71                                  SFLDSP
+     A  72                                  SFLDSPCTL
+     A  73                                  SFLCLR
+     A  74                                  SFLEND(*MORE)
+     A                                  3  5'============================'
+     A                                      COLOR(TRQ)
+     A                                  5  7'Opt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  4  5'Type 1 To Select'
+     A                                      COLOR(BLU)
+     A            F4TITLE       17   O  2 10  COLOR(WHT)
+     A            F4COL         15   O  5 13  COLOR(WHT)
+     A                                      DSPATR(UL)
+
+
+
+
+     A          R ADM3SFL                   SFL
+     A*%%TS  SD  20260730  071645  deepsing3   REL-V7R5M0  5770-WDS
+     A  94                                  SFLNXTCHG
+     A            SFLRRN         4S 0H
+     A            ACTION    R        O 13 32REFFLD(AUDITPFR/ACTION *LIBL/AUDITP-
+     A                                      F)
+     A  75                                  COLOR(PNK)
+     A            OLDVAL    R        O 13 50REFFLD(AUDITPFR/OLDVAL *LIBL/AUDITP-
+     A                                      F)
+     A            NEWVAL    R        O 13 76REFFLD(AUDITPFR/NEWVAL *LIBL/AUDITP-
+     A                                      F)
+     A            RESULT    R        O 13104REFFLD(AUDITPFR/RESULT *LIBL/AUDITP-
+     A                                      F)
+     A  70                                  COLOR(YLW)
+     A  71                                  COLOR(RED)
+     A            AUDDATE   R        O 13109REFFLD(AUDITPFR/AUDDATE *LIBL/AUDIT-
+     A                                      PF)
+     A  76                                  COLOR(PNK)
+     A            AUDTIME   R        O 13121REFFLD(AUDITPFR/AUDTIME *LIBL/AUDIT-
+     A                                      PF)
+     A            USRID     R        O 13 13REFFLD(AUDITPFR/USRID *LIBL/AUDITPF)
+     A  73                                  COLOR(PNK)
+     A            ENTKEY    R        O 13 22REFFLD(AUDITPFR/ENTKEY *LIBL/AUDITP-
+     A                                      F)
+     A  74                                  COLOR(PNK)
+     A            AUDID     R        O 13  3REFFLD(AUDITPFR/AUDID *LIBL/AUDITPF)
+     A  72                                  COLOR(PNK)
+     A*         R ADM1CTL                   SFLCTL(ADM1SFL)
+     A          R ADM3CTL                   SFLCTL(ADM3SFL)
+     A*%%TS  SD  20260727  085448  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0010)
+     A                                      CA03(03 'Exit')
+     A                                      CF05(05 'Refresh')
+     A                                      CF08(08 'Print')
+     A                                      OVERLAY
+     A                                      SFLCSRRRN(&CURPOS)
+     A  92                                  SFLDSP
+     A  93                                  SFLDSPCTL
+     A  90                                  SFLCLR
+     A  91                                  SFLEND(*MORE)
+     A            CSRRRN         4S 0H      SFLRCDNBR
+     A            CURPOS         5S 0H
+     A                                  1  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DDATE          8A  O  2 18COLOR(TRQ)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A            DTIME          8A  O  2122COLOR(TRQ)
+     A                                  3  3'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3107'Employee Id  :'
+     A                                      COLOR(WHT)
+     A                                  4  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DUSERID       20A  O  3 18
+     A            DEMP           8A  O  3122
+     A            DTITLE        25A  O  3 54COLOR(YLW)
+     A                                 10  3'Audit Id'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                 10 22'ENT Key'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                 10 32'Action Performed'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                 10 50'Old Value'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A            MF_USRID       8A  B  7 26COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  45                                  DSPATR(RI)
+     A                                  2  3'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2115'Time :'
+     A                                      COLOR(WHT)
+     A                                 10 13'User Id'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A            DF_ENTKEY      8A  B 11 22COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  43                                  DSPATR(RI)
+     A                                 10 76'New Value'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                 10101'Result'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                 10109'Audid Date'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  7  3'User ID . . . . . :'
+     A                                  7 52'From Date . . . . :'
+     A                                  7101'To Date . . . . . :'
+     A            DF_USRID       8A  B 11 13COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  42                                  DSPATR(RI)
+     A                                 10121'Audid Time'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A            FRDATE_C      10A  B  7 72
+     A                                      CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  47                                  DSPATR(RI)
+     A            TODATE_C      10A  B  7121
+     A                                      CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  48                                  DSPATR(RI)
+     A            DF_ACT        10A  B 11 32COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  44                                  DSPATR(RI)
+     A            DF_AUDID       8A  B 11  3COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  41                                  DSPATR(RI)
+     A          R ADM41SFL                  SFL
+     A*%%TS  SD  20260720  171240  deepsing3   REL-V7R5M0  5770-WDS
+     A  94                                  SFLNXTCHG
+     A            SFLRRN         4S 0H
+     A            CUSTID    R        O 11  3REFFLD(CUSTPFR/CUSTID *LIBL/CUSTPF)
+     A  41                                  COLOR(PNK)
+     A            CUSNAME   R        O 11 14REFFLD(CUSTPFR/CUSNAME *LIBL/CUSTPF)
+     A  42                                  COLOR(PNK)
+     A            CUSDOB    R        O 11 47REFFLD(CUSTPFR/CUSDOB *LIBL/CUSTPF)
+     A  43                                  COLOR(PNK)
+     A            CUSCITY   R        O 11 60REFFLD(CUSTPFR/CUSCITY *LIBL/CUSTPF)
+     A  44                                  COLOR(PNK)
+     A            CUSSTS    R        O 11 85REFFLD(CUSTPFR/CUSSTS *LIBL/CUSTPF)
+     A  45                                  COLOR(PNK)
+     A            CRTBY     R        O 11106REFFLD(CUSTPFR/CRTBY *LIBL/CUSTPF)
+     A            CRTDATE   R        O 11 92REFFLD(CUSTPFR/CRTDATE *LIBL/CUSTPF)
+     A  46                                  COLOR(PNK)
+     A            CUSPAN    R        O 12 11REFFLD(CUSTPFR/CUSPAN *LIBL/CUSTPF)
+     A            CUSPHN    R        O 11119REFFLD(CUSTPFR/CUSPHN *LIBL/CUSTPF)
+     A            CUSAADHR  R        O 12 32REFFLD(CUSTPFR/CUSAADHR *LIBL/CUSTP-
+     A                                      F)
+     A            CUSEMAIL  R        O 12 56REFFLD(CUSTPFR/CUSEMAIL *LIBL/CUSTP-
+     A                                      F)
+     A            CUSADDR   R        O 12 99REFFLD(CUSTPFR/CUSADDR *LIBL/CUSTPF)
+     A                                 12 89'Address :'
+     A                                      DSPATR(HI)
+     A                                 12 47'E-Mail :'
+     A                                      DSPATR(HI)
+     A                                 12  2'Pan No.:'
+     A                                      DSPATR(HI)
+     A                                 12 23'Adhaar :'
+     A                                      DSPATR(HI)
+     A*         R ADM3CTL                   SFLCTL(ADM3SFL)
+     A          R ADM41CTL                  SFLCTL(ADM41SFL)
+     A*%%TS  SD  20260721  193444  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0007)
+     A                                      CA03(03 'Exit')
+     A                                      CA12(12 'Cancel')
+     A                                      CF05(05 'Refresh')
+     A                                      CF08(08 'Print')
+     A                                      CF09(09 'Fold/Drop')
+     A                                      OVERLAY
+     A                                      SFLCSRRRN(&CURPOS)
+     A                                      SFLMODE(&SFLMD)
+     A  92                                  SFLDSP
+     A  93                                  SFLDSPCTL
+     A  90                                  SFLCLR
+     A  91                                  SFLEND(*MORE)
+     A  49                                  SFLDROP(CF11)
+     A N49                                  SFLFOLD(CF11)
+     A            CSRRRN         4S 0H      SFLRCDNBR
+     A            CURPOS         5S 0H
+     A            SFLMD          1A  H
+     A            DDATE          8A  O  2 18  COLOR(TRQ)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A            DTIME          8A  O  2122  COLOR(TRQ)
+     A                                  3  3'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3107'Employee Id  :'
+     A                                      COLOR(WHT)
+     A            DUSERID       20A  O  3 18
+     A            DEMP           8A  O  3122
+     A            DTITLE        25A  O  3 54  COLOR(YLW)
+     A            MF_1           8A  B  9  3  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  41                                  DSPATR(RI)
+     A                                  2  3'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2115'Time :'
+     A                                      COLOR(WHT)
+     A                                  6  3'From Date :'
+     A                                      COLOR(BLU)
+     A                                  6 29'To Date :'
+     A                                      COLOR(BLU)
+     A            MF_8_C        10A  B  6 16
+     A                                      CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  47                                  DSPATR(RI)
+     A            MF_9_C        10A  B  6 39
+     A                                      CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  48                                  DSPATR(RI)
+     A            MF_2          30A  B  9 14  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  42                                  DSPATR(RI)
+     A            MF_3          10A  B  9 47  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  43                                  DSPATR(RI)
+     A            MF_4          20A  B  9 60  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  44                                  DSPATR(RI)
+     A            MF_5           1A  B  9 85  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  45                                  DSPATR(RI)
+     A            MF_6          10A  B  9 92  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  46                                  DSPATR(RI)
+     A                                  8 14'CusName'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 47'CusDOB'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 60'CusCity'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 83'CusSts'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 92'CrtDate'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8119'CusPhn'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8106'CrtBy'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8  3'Cust Id'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  1  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A                                  4  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A          R ADM42SFL                  SFL
+     A*%%TS  SD  20260722  090256  deepsing3   REL-V7R5M0  5770-WDS
+     A  94                                  SFLNXTCHG
+     A            SFLRRN         4S 0H
+     A            CUSTID    R        O 11  3REFFLD(ACCPFR/CUSTID *LIBL/ACCPF)
+     A  41                                  COLOR(PNK)
+     A            ACCTNO    R        O 11 13REFFLD(ACCPFR/ACCTNO *LIBL/ACCPF)
+     A  42                                  COLOR(PNK)
+     A            ACCTYP    R        O 11 23REFFLD(ACCPFR/ACCTYP *LIBL/ACCPF)
+     A  43                                  COLOR(PNK)
+     A            BALANCE       15A  O 11 35
+     A            ACTOPNDT  R        O 11 53REFFLD(ACCPFR/ACTOPNDT *LIBL/ACCPF)
+     A  46                                  COLOR(PNK)
+     A            ACTSTS    R        O 11 67REFFLD(ACCPFR/ACTSTS *LIBL/ACCPF)
+     A  45                                  COLOR(PNK)
+     A            NOMNAME   R        O 11 73REFFLD(ACCPFR/NOMNAME *LIBL/ACCPF)
+     A            NOMREL    R        O 11106REFFLD(ACCPFR/NOMREL *LIBL/ACCPF)
+     A            CRTBY     R        O 11123REFFLD(ACCPFR/CRTBY *LIBL/ACCPF)
+     A*         R ADM41CTL                  SFLCTL(ADM41SFL)
+     A          R ADM42CTL                  SFLCTL(ADM42SFL)
+     A*%%TS  SD  20260721  054759  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0014)
+     A                                      CA03(03 'Exit')
+     A                                      CA12(12 'Cancel')
+     A                                      CF05(05 'Refresh')
+     A                                      CF08(08 'Print')
+     A                                      OVERLAY
+     A                                      SFLCSRRRN(&CURPOS)
+     A  92                                  SFLDSP
+     A  93                                  SFLDSPCTL
+     A  90                                  SFLCLR
+     A  91                                  SFLEND(*MORE)
+     A            CSRRRN         4S 0H      SFLRCDNBR
+     A            CURPOS         5S 0H
+     A                                  1  3'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DDATE          8A  O  2 18  COLOR(TRQ)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A            DTIME          8A  O  2122  COLOR(TRQ)
+     A                                  3  3'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3107'Employee Id  :'
+     A                                      COLOR(WHT)
+     A                                  4  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DUSERID       20A  O  3 18
+     A            DEMP           8A  O  3122
+     A            DTITLE        25A  O  3 54  COLOR(YLW)
+     A                                  2  3'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2115'Time :'
+     A                                      COLOR(WHT)
+     A                                  6  3'From Date :'
+     A                                      COLOR(BLU)
+     A                                  6 28'To Date :'
+     A                                      COLOR(BLU)
+     A                                  8 13'AcctNo'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 23'AccTyp'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 35'Balance'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 53'ActOpnDt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 73'NomName'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8106'NomRel'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 65'ActSts'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8  3'Cust Id'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8123'CrtBy'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A            AF_1           8A  B  9  3CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  41                                  DSPATR(RI)
+     A            AF_2           8A  B  9 13CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  42                                  DSPATR(RI)
+     A            AF_3          10A  B  9 23CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  43                                  DSPATR(RI)
+     A            AF_5           1A  B  9 67CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  45                                  DSPATR(RI)
+     A            AF_4          10A  B  9 53CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  44                                  DSPATR(RI)
+     A            AF_8_C        10A  B  6 15
+     A                                      CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  47                                  DSPATR(RI)
+     A            AF_9_C        10A  B  6 38
+     A                                      CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  48                                  DSPATR(RI)
+     A          R ADM43SFL                  SFL
+     A*%%TS  SD  20260720  171240  deepsing3   REL-V7R5M0  5770-WDS
+     A  94                                  SFLNXTCHG
+     A            SFLRRN         4S 0H
+     A            TRNID     R        O 11  3REFFLD(TRANPFR/TRNID *LIBL/TRANPF)
+     A  41                                  COLOR(PNK)
+     A            ACCTNO    R        O 11 13REFFLD(TRANPFR/ACCTNO *LIBL/TRANPF)
+     A  42                                  COLOR(PNK)
+     A            TRNTYP    R        O 11 23REFFLD(TRANPFR/TRNTYP *LIBL/TRANPF)
+     A  43                                  COLOR(PNK)
+     A            EMPID     R        O 11 35REFFLD(TRANPFR/EMPID *LIBL/TRANPF)
+     A  44                                  COLOR(PNK)
+     A            TRNSTS    R        O 11 47REFFLD(TRANPFR/TRNSTS *LIBL/TRANPF)
+     A  45                                  COLOR(PNK)
+     A            TRNDATE   R        O 11 53REFFLD(TRANPFR/TRNDATE *LIBL/TRANPF)
+     A  46                                  COLOR(PNK)
+     A            TRNTIME   R        O 11 65REFFLD(TRANPFR/TRNTIME *LIBL/TRANPF)
+     A            TRNAMT        15A  O 11 76
+     A            AVLBAL        15A  O 11 94
+     A            TRNREF    R        O 11111REFFLD(TRANPFR/TRNREF *LIBL/TRANPF)
+
+     A*         R ADM42CTL                  SFLCTL(ADM42SFL)
+     A          R ADM43CTL                  SFLCTL(ADM43SFL)
+     A*%%TS  SD  20260721  054759  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0014)
+     A                                      CA03(03 'Exit')
+     A                                      CA12(12 'Cancel')
+     A                                      CF05(05 'Refresh')
+     A                                      CF08(08 'Print')
+     A                                      OVERLAY
+     A                                      SFLCSRRRN(&CURPOS)
+     A  92                                  SFLDSP
+     A  93                                  SFLDSPCTL
+     A  90                                  SFLCLR
+     A  91                                  SFLEND(*MORE)
+     A            CSRRRN         4S 0H      SFLRCDNBR
+     A            CURPOS         5S 0H
+     A                                  1  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DDATE          8A  O  2 18  COLOR(TRQ)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A            DTIME          8A  O  2122  COLOR(TRQ)
+     A                                  3  3'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3107'Employee Id  :'
+     A                                      COLOR(WHT)
+     A                                  4  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DUSERID       20A  O  3 18
+     A            DEMP           8A  O  3122
+     A            DTITLE        25A  O  3 54  COLOR(YLW)
+     A                                  2  3'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2115'Time :'
+     A                                      COLOR(WHT)
+     A                                  6  3'From Date :'
+     A                                      COLOR(BLU)
+     A                                  6 28'To Date :'
+     A                                      COLOR(BLU)
+     A                                  8 13'AcctNo'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 23'TrnType'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 76'TrnAmt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 53'TrnDate'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 35'EmpId'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8111'TrnRef'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 65'TrnTime'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8  3'TrnId'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 45'TrnSts'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A            TF_1           8A  B  9  3CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  41                                  DSPATR(RI)
+     A            TF_2           8A  B  9 13CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  42                                  DSPATR(RI)
+     A            TF_3          10A  B  9 23CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  43                                  DSPATR(RI)
+     A            TF_6          10A  B  9 53CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  46                                  DSPATR(RI)
+     A            TF_8_C        10A  B  6 15
+     A                                      CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  47                                  DSPATR(RI)
+     A            TF_9_C        10A  B  6 38
+     A                                      CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  48                                  DSPATR(RI)
+     A                                  8 94'AvlBal'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A            TF_4           8A  B  9 35CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  44                                  DSPATR(RI)
+     A            TF_5           1A  B  9 47CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  45                                  DSPATR(RI)
+     A          R ADM44SFL                  SFL
+     A*%%TS  SD  20260722  092703  deepsing3   REL-V7R5M0  5770-WDS
+     A  94                                  SFLNXTCHG
+     A            SFLRRN         4S 0H
+     A            LOANID    R        O 11  3REFFLD(LOANPFR/LOANID *LIBL/LOANPF)
+     A  41                                  COLOR(PNK)
+     A            CUSTID    R        O 11 12REFFLD(LOANPFR/CUSTID *LIBL/LOANPF)
+     A  42                                  COLOR(PNK)
+     A            LOANTYP   R        O 11 21REFFLD(LOANPFR/LOANTYP *LIBL/LOANPF)
+     A  43                                  COLOR(PNK)
+     A            TENURE    R        O 11 34REFFLD(LOANPFR/TENURE *LIBL/LOANPF)
+     A  44                                  COLOR(PNK)
+     A            LOANSTS   R        O 11 42REFFLD(LOANPFR/LOANSTS *LIBL/LOANPF)
+     A  45                                  COLOR(PNK)
+     A            APPLDT    R        O 11 46REFFLD(LOANPFR/APPLDT *LIBL/LOANPF)
+     A  46                                  COLOR(PNK)
+     A            INTREST       15A  O 11 75
+     A            EMIPAID   R        O 11109REFFLD(LOANPFR/EMIPAID *LIBL/LOANPF)
+     A            OUTAMT        15A  O 11116
+     A            EMIAMT        15A  O 11 91
+     A            LOANAMT       15A  O 11 57
+     A*         R ADM43CTL                  SFLCTL(ADM43SFL)
+     A          R ADM44CTL                  SFLCTL(ADM44SFL)
+     A*%%TS  SD  20260722  092131  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0014)
+     A                                      CA03(03 'Exit')
+     A                                      CA12(12 'Cancel')
+     A                                      CF05(05 'Refresh')
+     A                                      CF08(08 'Print')
+     A                                      OVERLAY
+     A                                      SFLCSRRRN(&CURPOS)
+     A  92                                  SFLDSP
+     A  93                                  SFLDSPCTL
+     A  90                                  SFLCLR
+     A  91                                  SFLEND(*MORE)
+     A            CSRRRN         4S 0H      SFLRCDNBR
+     A            CURPOS         5S 0H
+     A                                  1  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DDATE          8A  O  2 18  COLOR(TRQ)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A            DTIME          8A  O  2122  COLOR(TRQ)
+     A                                  3  3'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3107'Employee Id  :'
+     A                                      COLOR(WHT)
+     A                                  4  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DUSERID       20A  O  3 18
+     A            DEMP           8A  O  3122
+     A            DTITLE        25A  O  3 54  COLOR(YLW)
+     A                                  2  3'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2115'Time :'
+     A                                      COLOR(WHT)
+     A                                  6  3'From Date :'
+     A                                      COLOR(BLU)
+     A                                  6 28'To Date :'
+     A                                      COLOR(BLU)
+     A                                  8 12'CustId'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 21'LoanType'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 75'Intrest'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 46'ApplDt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 32'Tenure'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8116'OutAmt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 57'LoanAmt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8  3'LaonId'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 40'LnSts'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A            LF_1           8A  B  9  3CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  41                                  DSPATR(RI)
+     A            LF_2           8A  B  9 12CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  42                                  DSPATR(RI)
+     A            LF_3          10A  B  9 21CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  43                                  DSPATR(RI)
+     A            TF_6          10A  B  9 46CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  46                                  DSPATR(RI)
+     A            LF_8_C        10A  B  6 15
+     A                                      CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  47                                  DSPATR(RI)
+     A            LF_9_C        10A  B  6 38
+     A                                      CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  48                                  DSPATR(RI)
+     A                                  8 91'EMIAmt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A            LF_4           3A  B  9 34CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  44                                  DSPATR(RI)
+     A            TF_5           1A  B  9 42CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  45                                  DSPATR(RI)
+     A                                  8108'EMIPaid'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A          R ADM45SFL                  SFL
+     A*%%TS  SD  20260721  090308  deepsing3   REL-V7R5M0  5770-WDS
+     A  94                                  SFLNXTCHG
+     A            SFLRRN         4S 0H
+     A            AUDID     R        O 11  3REFFLD(AUDITPFR/AUDID *LIBL/AUDITPF)
+     A  41                                  COLOR(PNK)
+     A            USRID     R        O 11 13REFFLD(AUDITPFR/USRID *LIBL/AUDITPF)
+     A  42                                  COLOR(PNK)
+     A            ACTION    R        O 11 32REFFLD(AUDITPFR/ACTION *LIBL/AUDITP-
+     A                                      F)
+     A  44                                  COLOR(PNK)
+     A            ENTKEY    R        O 11 22REFFLD(AUDITPFR/ENTKEY *LIBL/AUDITP-
+     A                                      F)
+     A  43                                  COLOR(PNK)
+     A            OLDVAL    R        O 11 50REFFLD(AUDITPFR/OLDVAL *LIBL/AUDITP-
+     A                                      F)
+     A            RESULT    R        O 11103REFFLD(AUDITPFR/RESULT *LIBL/AUDITP-
+     A                                      F)
+     A            NEWVAL    R        O 11 76REFFLD(AUDITPFR/NEWVAL *LIBL/AUDITP-
+     A                                      F)
+     A            AUDDATE   R        O 11109REFFLD(AUDITPFR/AUDDATE *LIBL/AUDIT-
+     A                                      PF)
+     A  45                                  COLOR(PNK)
+     A            AUDTIME   R        O 11121REFFLD(AUDITPFR/AUDTIME *LIBL/AUDIT-
+     A                                      PF)
+     A
+     A          R ADM45CTL                  SFLCTL(ADM45SFL)
+     A*%%TS  SD  20260721  123140  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0014)
+     A                                      CA03(03 'Exit')
+     A                                      CA12(12 'Cancel')
+     A                                      CF05(05 'Refresh')
+     A                                      CF08(08 'Print')
+     A                                      OVERLAY
+     A                                      SFLCSRRRN(&CURPOS)
+     A  92                                  SFLDSP
+     A  93                                  SFLDSPCTL
+     A  90                                  SFLCLR
+     A  91                                  SFLEND(*MORE)
+     A            CSRRRN         4S 0H      SFLRCDNBR
+     A            CURPOS         5S 0H
+     A                                  1  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DDATE          8A  O  2 18  COLOR(TRQ)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A            DTIME          8A  O  2122  COLOR(TRQ)
+     A                                  3  3'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3107'Employee Id  :'
+     A                                      COLOR(WHT)
+     A                                  4  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DUSERID       20A  O  3 18
+     A            DEMP           8A  O  3122
+     A            DTITLE        25A  O  3 54  COLOR(YLW)
+     A                                  2  3'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2115'Time :'
+     A                                      COLOR(WHT)
+     A                                  6  3'From Date :'
+     A                                      COLOR(BLU)
+     A                                  6 28'To Date :'
+     A                                      COLOR(BLU)
+     A                                  8  3'Audit Id'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 13'User Id'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 22'ENT Key'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 32'Action Performed'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 50'Old Value'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8 76'New Value'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8101'Result'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8109'Audid Date'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  8121'Audid Time'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A            AUD_1          8A  B  9  3  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  41                                  DSPATR(RI)
+     A            AUD_2          8A  B  9 13  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  42                                  DSPATR(RI)
+     A            AUD_3          8A  B  9 22  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  43                                  DSPATR(RI)
+     A            AUD_4         10A  B  9 32  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  44                                  DSPATR(RI)
+     A            AUD_8_C       10A  B  6 15
+     A                                      CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  47                                  DSPATR(RI)
+     A            AUD_9_C       10A  B  6 38
+     A                                      CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  48                                  DSPATR(RI)
+
+
+
+     A          R BOF1SFL                   SFL
+     A*%%TS  SD  20260722  123032  deepsing3   REL-V7R5M0  5770-WDS
+     A  94                                  SFLNXTCHG
+     A            SFLRRN         4S 0H
+     A            CUSTID    R        O 12  6REFFLD(CUSTPFR/CUSTID *LIBL/CUSTPF)
+     A  61                                  COLOR(PNK)
+     A            CUSNAME   R        O 12 17REFFLD(CUSTPFR/CUSNAME *LIBL/CUSTPF)
+     A  62                                  COLOR(PNK)
+     A            CUSDOB    R        O 12 50REFFLD(CUSTPFR/CUSDOB *LIBL/CUSTPF)
+     A  63                                  COLOR(PNK)
+     A            CUSCITY   R        O 12 63REFFLD(CUSTPFR/CUSCITY *LIBL/CUSTPF)
+     A  44                                  COLOR(PNK)
+     A            CUSSTS    R        O 12 88REFFLD(CUSTPFR/CUSSTS *LIBL/CUSTPF)
+     A  45                                  COLOR(PNK)
+     A  83                                  COLOR(YLW)
+     A  84                                  COLOR(RED)
+     A            CRTBY     R        O 12109REFFLD(CUSTPFR/CRTBY *LIBL/CUSTPF)
+     A            CRTDATE   R        O 12 95REFFLD(CUSTPFR/CRTDATE *LIBL/CUSTPF)
+     A  46                                  COLOR(PNK)
+     A            CUSPAN    R        O 13 15REFFLD(CUSTPFR/CUSPAN *LIBL/CUSTPF)
+     A            CUSPHN    R        O 12122REFFLD(CUSTPFR/CUSPHN *LIBL/CUSTPF)
+     A            CUSAADHR  R        O 13 36REFFLD(CUSTPFR/CUSAADHR *LIBL/CUSTP-
+     A                                      F)
+     A            CUSEMAIL  R        O 13 59REFFLD(CUSTPFR/CUSEMAIL *LIBL/CUSTP-
+     A                                      F)
+     A            CUSADDR   R        O 13102REFFLD(CUSTPFR/CUSADDR *LIBL/CUSTPF)
+     A                                 13 92'Address :'
+     A                                      DSPATR(HI)
+     A                                 13 50'E-Mail :'
+     A                                      DSPATR(HI)
+     A                                 13  6'Pan No.:'
+     A                                      DSPATR(HI)
+     A                                 13 27'Adhaar :'
+     A                                      DSPATR(HI)
+     A            DOPT           1   B 12  3
+     A  88                                  DSPATR(PC)
+     A  95                                  DSPATR(RI)
+     A*         R ADM41CTL                  SFLCTL(ADM41SFL)
+     A          R BOF1CTL                   SFLCTL(BOF1SFL)
+     A*%%TS  SD  20260722  123032  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0006)
+     A                                      CA03(03 'Exit')
+     A                                      CF05(05 'Refresh')
+     A                                      CF08(08 'Print')
+     A                                      CF09(09 'Fold/Drop')
+     A                                      OVERLAY
+     A                                      SFLCSRRRN(&CURPOS)
+     A                                      SFLMODE(&SFLMD)
+     A  92                                  SFLDSP
+     A  93                                  SFLDSPCTL
+     A  90                                  SFLCLR
+     A  91                                  SFLEND(*MORE)
+     A  49                                  SFLDROP(CF11)
+     A N49                                  SFLFOLD(CF11)
+     A            CSRRRN         4S 0H      SFLRCDNBR(CURSOR)
+     A            CURPOS         5S 0H
+     A            SFLMD          1A  H
+     A            DDATE          8A  O  2 18  COLOR(TRQ)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A            DTIME          8A  O  2122  COLOR(TRQ)
+     A                                  3  3'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3107'Employee Id  :'
+     A                                      COLOR(WHT)
+     A            DUSERID       20A  O  3 18
+     A            DEMP           8A  O  3122
+     A            DTITLE        25A  O  3 54  COLOR(YLW)
+     A            MF_1           8A  B 10  6  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  41                                  DSPATR(RI)
+     A                                  2  3'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2115'Time :'
+     A                                      COLOR(WHT)
+     A            MF_2          30A  B 10 17  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  42                                  DSPATR(RI)
+     A            MF_3          10A  B 10 50  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  43                                  DSPATR(RI)
+     A            MF_4          20A  B 10 63  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  44                                  DSPATR(RI)
+     A            MF_5           1A  B 10 88  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  45                                  DSPATR(RI)
+     A            MF_6          10A  B 10 95  COLOR(TRQ)
+     A                                      CHANGE(30)
+     A  46                                  DSPATR(RI)
+     A                                  9 17'CusName'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9 50'CusDOB'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9 63'CusCity'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9 86'CusSts'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9 95'CrtDate'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9122'CusPhn'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9109'CrtBy'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9  6'Cust Id'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  1  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A                                  4  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A                                  6  3'Type options, press Enter.'
+     A                                      COLOR(BLU)
+     A                                  7  4'2=Edit    4=Inactive    5=Display'
+     A                                      COLOR(BLU)
+     A                                  9  2'Opt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A          R BOF1DSP
+     A*%%TS  SD  20260727  085448  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      CA03(03 'Exit')
+     A                                      CF04(04 'Prompt')
+     A                                      CA12(12 'Cancel')
+     A                                      CF05(05 'Refresh')
+     A                                      RTNCSRLOC(&RCD &FLD &POS)
+     A                                      OVERLAY
+     A            RCD           10A  H
+     A            FLD           10A  H
+     A            POS            4S 0H
+     A                                  1  5'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ===================='
+     A                                      COLOR(PNK)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A                                  4  5'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ===================='
+     A                                      COLOR(PNK)
+     A                                  3  5'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3106'Employee Id  :'
+     A                                      COLOR(WHT)
+     A            DUSERID       20A  O  3 20
+     A            DEMP           8A  O  3121
+     A            DTIME          8A  O  2121COLOR(TRQ)
+     A            DDATE          8A  O  2 20COLOR(TRQ)
+     A            DTITLE        25A  O  3 54COLOR(YLW)
+     A            DSUBTITLE     25A  O  7 54COLOR(TRQ)
+     A                                      DSPATR(UL)
+     A                                 14 10'CUSTOMER NAME . . . :'
+     A                                      COLOR(WHT)
+     A                                 18 10'CUSTOMER STATUS . . :'
+     A                                      COLOR(WHT)
+     A                                  2  5'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2114'Time :'
+     A                                      COLOR(WHT)
+     A                                 12 10'CUSTOMER ID . . . . :'
+     A                                      COLOR(WHT)
+     A                                 16 10'CUSTOMER PAN. . . . :'
+     A                                      COLOR(WHT)
+     A                                 16 65'CUSTOMER DOB . . . . . . :'
+     A                                      COLOR(WHT)
+     A                                 14 65'CUST CREATED BY. . . . . :'
+     A                                      COLOR(WHT)
+     A                                 20 65'CUSTOMER ADDHAR. . . . . :'
+     A                                      COLOR(WHT)
+     A                                 18 65'CUSTOMER PHONE . . . . . :'
+     A                                      COLOR(WHT)
+     A                                 22 65'CUST E-MAIL. . . . . . . :'
+     A                                      COLOR(WHT)
+     A                                 12 65'CREATED DATE . . . . . . :'
+     A                                      COLOR(WHT)
+     A                                 20 10'CUSTOMER CITY . . . :'
+     A                                      COLOR(WHT)
+     A                                 22 10'CUSTOMER ADDRESS. . :'
+     A                                      COLOR(WHT)
+     A            CUSTID    R        O 12 33REFFLD(CUSTPFR/CUSTID *LIBL/CUSTPF)
+     A                                      DSPATR(HI)
+     A            CRTDATE   R        O 12 93REFFLD(CUSTPFR/CRTDATE *LIBL/CUSTPF)
+     A            CUSNAME   R        B 14 33REFFLD(CUSTPFR/CUSNAME *LIBL/CUSTPF)
+     A  89                                  DSPATR(PR)
+     A N89                                  DSPATR(UL)
+     A  31                                  DSPATR(RI)
+     A  31                                  DSPATR(PC)
+     A            CRTBY     R        O 14 93REFFLD(CUSTPFR/CRTBY *LIBL/CUSTPF)
+     A            CUSPAN    R        B 16 33REFFLD(CUSTPFR/CUSPAN *LIBL/CUSTPF)
+     A  89                                  DSPATR(PR)
+     A N89                                  DSPATR(UL)
+     A  38                                  DSPATR(RI)
+     A  38                                  DSPATR(PC)
+     A            CUSDOB_CHR    10A  B 16 93
+     A  89                                  DSPATR(PR)
+     A N89                                  DSPATR(UL)
+     A  32                                  DSPATR(RI)
+     A  32                                  DSPATR(PC)
+     A            CUSPHN    R        B 18 93REFFLD(CUSTPFR/CUSPHN *LIBL/CUSTPF)
+     A  89                                  DSPATR(PR)
+     A N89                                  DSPATR(UL)
+     A  37                                  DSPATR(RI)
+     A  37                                  DSPATR(PC)
+     A            CUSAADHR  R        B 20 93REFFLD(CUSTPFR/CUSAADHR *LIBL/CUSTP-
+     A                                      F)
+     A  89                                  DSPATR(PR)
+     A N89                                  DSPATR(UL)
+     A  36                                  DSPATR(RI)
+     A  36                                  DSPATR(PC)
+     A            CUSCITY   R        B 20 33REFFLD(CUSTPFR/CUSCITY *LIBL/CUSTPF)
+     A  89                                  DSPATR(PR)
+     A N89                                  DSPATR(UL)
+     A  33                                  DSPATR(RI)
+     A  33                                  DSPATR(PC)
+     A            CUSEMAIL  R        B 22 93REFFLD(CUSTPFR/CUSEMAIL *LIBL/CUSTP-
+     A                                      F)
+     A  89                                  DSPATR(PR)
+     A N89                                  DSPATR(UL)
+     A  35                                  DSPATR(RI)
+     A  35                                  DSPATR(PC)
+     A            CUSADDR   R        B 22 33REFFLD(CUSTPFR/CUSADDR *LIBL/CUSTPF)
+     A  89                                  DSPATR(PR)
+     A N89                                  DSPATR(UL)
+     A  34                                  DSPATR(RI)
+     A  34                                  DSPATR(PC)
+     A N89N65     RDUSRSTS       2Y 0B 18 33SNGCHCFLD
+     A                                      CHOICE(1 'Active')
+     A                                      CHOICE(2 'Inactive')
+     A            DSPRDUSR       8A  O 18 33
+     A N89N65                               DSPATR(ND)
+     A          R BOF2SFL                   SFL
+     A*%%TS  SD  20260723  123056  deepsing3   REL-V7R5M0  5770-WDS
+     A  94                                  SFLNXTCHG
+     A            SFLRRN         4S 0H
+     A            CUSTID    R        O 11  6REFFLD(ACCPFR/CUSTID *LIBL/ACCPF)
+     A  61                                  COLOR(PNK)
+     A            ACCTNO    R        O 11 16REFFLD(ACCPFR/ACCTNO *LIBL/ACCPF)
+     A  62                                  COLOR(PNK)
+     A            ACCTYP    R        O 11 26REFFLD(ACCPFR/ACCTYP *LIBL/ACCPF)
+     A  63                                  COLOR(PNK)
+     A            BALANCE       15A  O 11 38
+     A            ACTOPNDT  R        O 11 56REFFLD(ACCPFR/ACTOPNDT *LIBL/ACCPF)
+     A  44                                  COLOR(PNK)
+     A            ACTSTS    R        O 11 70REFFLD(ACCPFR/ACTSTS *LIBL/ACCPF)
+     A  45                                  COLOR(PNK)
+     A  83                                  COLOR(YLW)
+     A  84                                  COLOR(RED)
+     A            NOMNAME   R        O 11 75REFFLD(ACCPFR/NOMNAME *LIBL/ACCPF)
+     A            NOMREL    R        O 11107REFFLD(ACCPFR/NOMREL *LIBL/ACCPF)
+     A            CRTBY     R        O 11123REFFLD(ACCPFR/CRTBY *LIBL/ACCPF)
+     A            DOPT           1   B 11  3
+     A  88                                  DSPATR(PC)
+     A  95                                  DSPATR(RI)
+     A*         R ADM42CTL                  SFLCTL(ADM42SFL)
+     A          R BOF2CTL                   SFLCTL(BOF2SFL)
+     A*%%TS  SD  20260723  123056  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0014)
+     A                                      CA03(03 'Exit')
+     A                                      CF05(05 'Refresh')
+     A                                      CF08(08 'Print')
+     A                                      OVERLAY
+     A                                      SFLCSRRRN(&CURPOS)
+     A  92                                  SFLDSP
+     A  93                                  SFLDSPCTL
+     A  90                                  SFLCLR
+     A  91                                  SFLEND(*MORE)
+     A            CSRRRN         4S 0H      SFLRCDNBR(CURSOR)
+     A            CURPOS         5S 0H
+     A                                  1  3'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DDATE          8A  O  2 18  COLOR(TRQ)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A            DTIME          8A  O  2122  COLOR(TRQ)
+     A                                  3  3'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3107'Employee Id  :'
+     A                                      COLOR(WHT)
+     A                                  4  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DUSERID       20A  O  3 18
+     A            DEMP           8A  O  3122
+     A            DTITLE        25A  O  3 54  COLOR(YLW)
+     A                                  2  3'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2115'Time :'
+     A                                      COLOR(WHT)
+     A                                  9 16'AcctNo'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9 26'AccTyp'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9 38'Balance'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9 56'ActOpnDt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9 75'NomName'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9107'NomRel'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9 67'ActSts'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9  6'Cust Id'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9123'CrtBy'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A            AF_1           8A  B 10  6CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  41                                  DSPATR(RI)
+     A            AF_2           8A  B 10 16CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  42                                  DSPATR(RI)
+     A            AF_3          10A  B 10 26CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  43                                  DSPATR(RI)
+     A            AF_5           1A  B 10 70CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  45                                  DSPATR(RI)
+     A            AF_4          10A  B 10 56CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  44                                  DSPATR(RI)
+     A                                  6  3'Type options, press Enter.'
+     A                                      COLOR(BLU)
+     A                                  7  4'2=Edit    4=Inactive    5=Display'
+     A                                      COLOR(BLU)
+     A                                  9  2'Opt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A          R BOF2DSP
+     A*%%TS  SD  20260731  122424  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      CA03(03 'Exit')
+     A                                      CF04(04 'Prompt')
+     A                                      CA12(12 'Cancel')
+     A                                      CF05(05 'Refresh')
+     A                                      RTNCSRLOC(&RCD &FLD &POS)
+     A                                      OVERLAY
+     A            RCD           10A  H
+     A            FLD           10A  H
+     A            POS            4S 0H
+     A                                  1  3'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DDATE          8A  O  2 18COLOR(TRQ)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A            DTIME          8A  O  2122COLOR(TRQ)
+     A                                  4  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DUSERID       20A  O  3 18
+     A            DEMP           8A  O  3122
+     A            DTITLE        25A  O  3 54COLOR(YLW)
+     A            DSUBTITLE     25A  O  7 54COLOR(TRQ)
+     A                                      DSPATR(UL)
+     A                                  2  3'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2115'Time :'
+     A                                      COLOR(WHT)
+     A                                  3  3'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3107'Employee Id  :'
+     A                                      COLOR(WHT)
+     A                                 12 16'CUSTOMER ID . . . . :'
+     A                                      COLOR(WHT)
+     A                                 14 16'ACCOUNT NO  . . . . :'
+     A                                      COLOR(WHT)
+     A                                 16 16'ACCOUNT TYPE  . . . :'
+     A                                      COLOR(WHT)
+     A                                 18 16'ACCOUNT STATUS  . . :'
+     A                                      COLOR(WHT)
+     A                                 12 65'NOMINEE NAME  . . . :'
+     A                                      COLOR(WHT)
+     A                                 14 65'NOMINEE REL . . . . :'
+     A                                      COLOR(WHT)
+     A                                 16 65'BALANCE . . . . . . :'
+     A                                      COLOR(WHT)
+     A                                 20 65'Created By. . . . . :'
+     A                                      COLOR(WHT)
+     A            CUSTID    R        O 12 39REFFLD(ACCPFR/CUSTID *LIBL/ACCPF)
+     A                                      DSPATR(HI)
+     A                                      COLOR(GRN)
+     A            ACCTNO    R        O 14 39REFFLD(ACCPFR/ACCTNO *LIBL/ACCPF)
+     A                                      DSPATR(HI)
+     A                                      COLOR(GRN)
+     A            ACCTYP    R        B 16 39REFFLD(ACCPFR/ACCTYP *LIBL/ACCPF)
+     A                                      DSPATR(PR)
+     A N80                                  DSPATR(UL)
+     A  32                                  DSPATR(RI)
+     A  32                                  DSPATR(PC)
+     A N89N65     RDACTSTS       2Y 0B 18 39SNGCHCFLD
+     A                                      CHOICE(1 'Active')
+     A                                      CHOICE(2 'Inactive')
+     A            DSPACTSTS      8A  O 18 39
+     A N89N65                               DSPATR(ND)
+     A            NOMNAME   R        B 12 88REFFLD(ACCPFR/NOMNAME *LIBL/ACCPF)
+     A  89                                  DSPATR(PR)
+     A N89                                  DSPATR(UL)
+     A  33                                  DSPATR(RI)
+     A  33                                  DSPATR(PC)
+     A            NOMREL    R        B 14 88REFFLD(ACCPFR/NOMREL *LIBL/ACCPF)
+     A  89                                  DSPATR(PR)
+     A N89                                  DSPATR(UL)
+     A  34                                  DSPATR(RI)
+     A  34                                  DSPATR(PC)
+     A            BALANCE       15A  O 16 88
+     A            ACTOPNDT  R        O 18 88REFFLD(ACCPFR/ACTOPNDT *LIBL/ACCPF)
+     A                                 18 65'ACCOUNT OPEN DATE . :'
+     A                                      COLOR(WHT)
+     A            CRTBY     R        O 20 88REFFLD(ACCPFR/CRTBY *LIBL/ACCPF)
+     A                                 16 50'F4=Prompt'
+     A                                      COLOR(BLU)
+     A          R BOF3SFL                   SFL
+     A*%%TS  SD  20260723  155714  deepsing3   REL-V7R5M0  5770-WDS
+     A  94                                  SFLNXTCHG
+     A            SFLRRN         4S 0H
+     A            LOANID    R        O 11  6REFFLD(LOANPFR/LOANID *LIBL/LOANPF)
+     A  61                                  COLOR(PNK)
+     A            CUSTID    R        O 11 15REFFLD(LOANPFR/CUSTID *LIBL/LOANPF)
+     A  62                                  COLOR(PNK)
+     A            LOANTYP   R        O 11 24REFFLD(LOANPFR/LOANTYP *LIBL/LOANPF)
+     A  63                                  COLOR(PNK)
+     A            TENURE    R        O 11 37REFFLD(LOANPFR/TENURE *LIBL/LOANPF)
+     A  44                                  COLOR(PNK)
+     A            LOANSTS   R        O 11 45REFFLD(LOANPFR/LOANSTS *LIBL/LOANPF)
+     A  45                                  COLOR(PNK)
+     A  83                                  COLOR(YLW)
+     A  84                                  COLOR(RED)
+     A            APPLDT    R        O 11 49REFFLD(LOANPFR/APPLDT *LIBL/LOANPF)
+     A  46                                  COLOR(PNK)
+     A            SINTREST      15A  O 11 78
+     A            SEMIPAID       5A  O 11112
+     A            SOUTAMT       15A  O 11118
+     A            SEMIAMT       15A  O 11 94
+     A            SLOANAMT      15A  O 11 60
+     A            DOPT           1   B 11  3
+     A  88                                  DSPATR(PC)
+     A  95                                  DSPATR(RI)
+     A*         R ADM44CTL                  SFLCTL(ADM44SFL)
+     A          R BOF3CTL                   SFLCTL(BOF3SFL)
+     A*%%TS  SD  20260724  125952  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0014)
+     A                                      CA03(03 'Exit')
+     A                                      CF05(05 'Refresh')
+     A                                      CF06(06 'Add Loan')
+     A                                      CF08(08 'Print')
+     A                                      OVERLAY
+     A                                      SFLCSRRRN(&CURPOS)
+     A  92                                  SFLDSP
+     A  93                                  SFLDSPCTL
+     A  90                                  SFLCLR
+     A  91                                  SFLEND(*MORE)
+     A            CSRRRN         4S 0H      SFLRCDNBR(CURSOR)
+     A            CURPOS         5S 0H
+     A                                  1  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DDATE          8A  O  2 18  COLOR(TRQ)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A            DTIME          8A  O  2122  COLOR(TRQ)
+     A                                  3  3'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3107'Employee Id  :'
+     A                                      COLOR(WHT)
+     A                                  4  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DUSERID       20A  O  3 18
+     A            DEMP           8A  O  3122
+     A            DTITLE        25A  O  3 54  COLOR(YLW)
+     A                                  2  3'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2115'Time :'
+     A                                      COLOR(WHT)
+     A                                  9 15'CustId'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9 24'LoanType'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9 78'Intrest'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9 49'ApplDt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9 35'Tenure'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9118'OutAmt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9 60'LoanAmt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9  6'LaonId'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9 44'Sts'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A            LF_1           8A  B 10  6CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  41                                  DSPATR(RI)
+     A            LF_2           8A  B 10 15CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  42                                  DSPATR(RI)
+     A            LF_3          10A  B 10 24CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  43                                  DSPATR(RI)
+     A            TF_6          10A  B 10 49CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  46                                  DSPATR(RI)
+     A                                  9 94'EMIAmt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A            LF_4           3A  B 10 37CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  44                                  DSPATR(RI)
+     A            TF_5           1A  B 10 45CHANGE(30)
+     A                                      COLOR(TRQ)
+     A  45                                  DSPATR(RI)
+     A                                  9110'EMIPaid'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9  2'Opt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  6  3'Type options, press Enter.'
+     A                                      COLOR(BLU)
+     A                                  7  4'2=Edit    4=Delete      5=Display'
+     A                                      COLOR(BLU)
+     A          R BOF3DSP
+     A*%%TS  SD  20260806  084535  DEEPSING3   REL-V7R5M0  5770-WDS
+     A                                      CA03(03 'Exit')
+     A                                      CF04(04 'Prompt')
+     A                                      CA12(12 'Cancel')
+     A                                      CF05(05 'Refresh')
+     A                                      OVERLAY
+     A                                  1  3'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DDATE          8A  O  2 18COLOR(TRQ)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A            DTIME          8A  O  2122COLOR(TRQ)
+     A                                  4  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DUSERID       20A  O  3 18
+     A            DEMP           8A  O  3122
+     A            DTITLE        25A  O  3 54COLOR(YLW)
+     A            DSUBTITLE     25A  O  7 54COLOR(TRQ)
+     A                                      DSPATR(UL)
+     A                                  2  3'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2115'Time :'
+     A                                      COLOR(WHT)
+     A                                  3  3'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3107'Employee Id  :'
+     A                                      COLOR(WHT)
+     A                                 12 21'LOAN ID . . . . . . :'
+     A                                      COLOR(WHT)
+     A                                 14 76'LOAN AMOUNT . . . . :'
+     A                                      COLOR(WHT)
+     A                                 14 21'CUSTOMER ID . . . . :'
+     A                                      COLOR(WHT)
+     A                                 16 76'INTEREST RATE (%) . :'
+     A                                      COLOR(WHT)
+     A                                 16 21'LOAN TYPE . . . . . :'
+     A                                      COLOR(WHT)
+     A                                 18 76'EMI AMOUNT  . . . . :'
+     A                                      COLOR(WHT)
+     A                                 18 21'TENURE (MONTHS) . . :'
+     A                                      COLOR(WHT)
+     A                                 20 76'EMI PAID  . . . . . :'
+     A                                      COLOR(WHT)
+     A                                 20 21'LOAN STATUS . . . . :'
+     A                                      COLOR(WHT)
+     A                                 22 76'OUTSTANDING AMOUNT  :'
+     A                                      COLOR(WHT)
+     A                                 22 21'APPLICATION DATE  . :'
+     A                                      COLOR(WHT)
+     A            LOANID    R        O 12 43REFFLD(LOANPFR/LOANID *LIBL/LOANPF)
+     A            DLOANAMT      15A  B 14 98
+     A  87                                  DSPATR(PR)
+     A N87                                  DSPATR(UL)
+     A  31                                  DSPATR(RI)
+     A  31                                  DSPATR(PC)
+     A            CUSTID    R        B 14 43REFFLD(LOANPFR/CUSTID *LIBL/LOANPF)
+     A  87                                  DSPATR(PR)
+     A N87                                  DSPATR(UL)
+     A  32                                  DSPATR(RI)
+     A  32                                  DSPATR(PC)
+     A            DINTREST      15A  B 16 98
+     A  87                                  DSPATR(PR)
+     A N87                                  DSPATR(UL)
+     A  33                                  DSPATR(RI)
+     A  33                                  DSPATR(PC)
+     A            LOANTYP   R        B 16 43REFFLD(LOANPFR/LOANTYP *LIBL/LOANPF)
+     A  87                                  DSPATR(PR)
+     A N87                                  DSPATR(UL)
+     A  34                                  DSPATR(RI)
+     A  34                                  DSPATR(PC)
+     A            DEMIAMT       15A  O 18 98
+     A            DTENURE       15A  B 18 43
+     A  87                                  DSPATR(PR)
+     A N87                                  DSPATR(UL)
+     A  35                                  DSPATR(RI)
+     A  35                                  DSPATR(PC)
+     A            DEMIPAID      15A  B 20 98
+     A  89
+     AON87                                  DSPATR(PR)
+     A N89 87                               DSPATR(UL)
+     A  36                                  DSPATR(RI)
+     A  36                                  DSPATR(PC)
+     A            DOUTAMT       15A  O 22 98
+     A            DSPLOANSTS     8A  O 20 45
+     A            APPLDT    R        O 22 43REFFLD(LOANPFR/APPLDT *LIBL/LOANPF)
+     A          R BOF4DSP
+     A*%%TS  SD  20260727  131147  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      CA03(03 'Exit')
+     A                                      CF05(05 'Refresh')
+     A                                      OVERLAY
+     A                                  1  3'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DDATE          8A  O  2 18COLOR(TRQ)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A            DTIME          8A  O  2122COLOR(TRQ)
+     A                                  4  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DUSERID       20A  O  3 18
+     A            DEMP           8A  O  3122
+     A            DTITLE        25A  O  3 54COLOR(YLW)
+     A                                  2  3'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2115'Time :'
+     A                                      COLOR(WHT)
+     A                                  3  3'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3107'Employee Id  :'
+     A                                      COLOR(WHT)
+     A                                  8 25'Customer ID . . . . :'
+     A                                      COLOR(WHT)
+     A                                  8 66'Or'
+     A                                      COLOR(PNK)
+     A                                  8 79'Account Number. . . :'
+     A                                      COLOR(WHT)
+     A                                 11 55'¬'
+     A                                      COLOR(TRQ)
+     A                                 11 57'Press Enter To Fetch'
+     A                                      COLOR(BLU)
+     A                                 11 78'|'
+     A                                      COLOR(TRQ)
+     A                                 14  7'CUSTOMER DETAILS'
+     A                                      COLOR(PNK)
+     A                                 20  7'Phone  . . . :'
+     A                                      COLOR(WHT)
+     A                                 22  7'Email. . . . :'
+     A                                      COLOR(WHT)
+     A                                 24  7'Address . . .:'
+     A                                      COLOR(WHT)
+     A                                 18  7'Name. . . . .:'
+     A                                      COLOR(WHT)
+     A                                 14 51'ACCOUNT DETAILS'
+     A                                      COLOR(PNK)
+     A                                 16 51'Account Number . . :'
+     A                                      COLOR(WHT)
+     A                                 20 51'Account Type . . . :'
+     A                                      COLOR(WHT)
+     A                                 18 51'Account Status . . :'
+     A                                      COLOR(WHT)
+     A                                 22 51'Balance. . . . . . :'
+     A                                      COLOR(WHT)
+     A                                 14 92'LOAN DETAILS'
+     A                                      COLOR(PNK)
+     A                                 16 92'Total Loans Found :'
+     A                                      COLOR(WHT)
+     A                                 18 92'Open Loans . . . .:'
+     A                                      COLOR(WHT)
+     A                                 20 92'Closed Loans . . .:'
+     A                                      COLOR(WHT)
+     A                                 22 92'Total Loan Amount.:'
+     A                                      COLOR(WHT)
+     A            QCUSTID        8A  B  8 47
+     A  87                                  DSPATR(PR)
+     A N87                                  DSPATR(UL)
+     A  31                                  DSPATR(RI)
+     A  31                                  DSPATR(PC)
+     A            QACCNO         8A  B  8101
+     A  87                                  DSPATR(PR)
+     A N87                                  DSPATR(UL)
+     A  32                                  DSPATR(RI)
+     A  32                                  DSPATR(PC)
+     A            QCNAME        20A  O 18 22
+     A            QCPHONE       10A  O 20 22
+     A            QCEMAIL       25A  O 22 22
+     A            QCADDRESS     40A  O 24 22
+     A            QACCNO2        8A  O 16 72
+     A            QAACCSTS       8A  O 18 72
+     A            QAACCTYP      10A  O 20 72
+     A            QABALANCE     15A  O 22 72
+     A            QLTOTLNS       5A  O 16112
+     A            QLOPENED       5A  O 18112
+     A            QLCLOSED       5A  O 20112
+     A            QLTOTAMT      15A  O 22112
+     A                                 16  7'Customer Id .:'
+     A                                      COLOR(WHT)
+     A            QCUSTID2       8A  O 16 22
+     A          R CASHCOMN
+     A*%%TS  SD  20260727  115913  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      CA03(03 'Exit')
+     A                                      CF05(05 'Refresh')
+     A                                      OVERLAY
+     A                                  1  3'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DDATE          8A  O  2 18COLOR(TRQ)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A            DTIME          8A  O  2122COLOR(TRQ)
+     A                                  4  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DUSERID       20A  O  3 18
+     A            DEMP           8A  O  3122
+     A            DTITLE        25A  O  3 54COLOR(YLW)
+     A            DSUBTITLE     25A  O  5 54COLOR(TRQ)
+     A                                      DSPATR(UL)
+     A                                  2  3'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2115'Time :'
+     A                                      COLOR(WHT)
+     A                                  3  3'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3107'Employee Id  :'
+     A                                      COLOR(WHT)
+     A                                  8 15'Enter Account Number :'
+     A                                      COLOR(WHT)
+     A                                  8 79'Enter Amount :'
+     A                                      COLOR(WHT)
+     A                                 11 15'Verify Details'
+     A                                      COLOR(YLW)
+     A                                 14 15'CUSTOMER DETAILS'
+     A                                      COLOR(PNK)
+     A                                 14 79'ACCOUNT DETAILS'
+     A                                      COLOR(PNK)
+     A                                 16 15'Customer Id .:'
+     A                                      COLOR(WHT)
+     A                                 16 79'Account Number . . :'
+     A                                      COLOR(WHT)
+     A                                 18 15'Name. . . . .:'
+     A                                      COLOR(WHT)
+     A                                 18 79'Account Status . . :'
+     A                                      COLOR(WHT)
+     A                                 20 15'Phone  . . . :'
+     A                                      COLOR(WHT)
+     A                                 20 79'Account Type . . . :'
+     A                                      COLOR(WHT)
+     A                                 22 15'Email. . . . :'
+     A                                      COLOR(WHT)
+     A                                 22 79'Balance. . . . . . :'
+     A                                      COLOR(WHT)
+     A                                 24 15'Address . . .:'
+     A                                      COLOR(WHT)
+     A                                  8 49'¬'
+     A                                  8 72'|'
+     A                                  8 51'Press Enter To Fetch'
+     A                                      COLOR(BLU)
+     A  91                             10105'Insufficient Fund'
+     A  91                                  COLOR(RED)
+     A  91                                  DSPATR(RI)
+     A            TACCTNO        8A  B  8 38
+     A  31                                  DSPATR(RI)
+     A  31                                  DSPATR(PC)
+     A                                      DSPATR(UL)
+     A                                      COLOR(TRQ)
+     A            TTRNAMT       15A  B  8 94
+     A  32                                  DSPATR(RI)
+     A  38                                  DSPATR(PC)
+     A                                      DSPATR(UL)
+     A                                      COLOR(TRQ)
+     A            TCUSID         8A  O 16 30
+     A            TACCNO         8A  O 16100
+     A            TCUSNAM       20A  O 18 30
+     A            TACCSTS        8A  O 18100
+     A            TCPHONE       10A  O 20 30
+     A            TACCTYP       10A  O 20100
+     A            TCEMAIL       25A  O 22 30
+     A            TACCBAL       15A  O 22100
+     A            TCADDR        40A  O 24 30
+     A                                 11 35'Transaction Id . . :'
+     A                                 11 79'Reference No . . :'
+     A            TRNID     R        O 11 56REFFLD(TRANPFR/TRNID *LIBL/TRANPF)
+     A                                      COLOR(TRQ)
+     A            TRNREF    R        O 11 98REFFLD(TRANPFR/TRNREF *LIBL/TRANPF)
+     A                                      COLOR(TRQ)
+     A          R TRNCONF                   WINDOW(8 35 12 50)
+     A                                      OVERLAY
+     A                                      CA12(12 'Cancel')
+     A                                  1 13'Transaction Confirmation'
+     A                                      COLOR(WHT)
+     A                                  3  2'Type . . . . . . :'
+     A            WTRNTYP       15A  O  3 22COLOR(TRQ)
+     A                                  5  2'Account Number . :'
+     A            WACCTNO        8A  O  5 22COLOR(TRQ)
+     A                                  6  2'Customer Name. . :'
+     A            WCUSNAM       20A  O  6 22COLOR(TRQ)
+     A                                  8  2'Amount . . . . . :'
+     A            WTRNAMT       15A  O  8 22COLOR(YLW)
+     A                                 11  2'F12=Cancel   Enter=Confirm'
+     A                                      COLOR(BLU)
+     A          R TRFCONF                   WINDOW(7 25 14 70)
+     A                                      OVERLAY
+     A                                      CA12(12 'Cancel')
+     A                                  1 20'Transfer Confirmation'
+     A                                      COLOR(WHT)
+     A                                  3  2'Type . . . . . . :'
+     A            WTRNTYP       15A  O  3 22COLOR(TRQ)
+     A                                  5  2'Sender Account . :'
+     A            WSDRACC        8A  O  5 22COLOR(TRQ)
+     A                                  6  2'Sender Name. . . :'
+     A            WSDRNAM       20A  O  6 22COLOR(TRQ)
+     A                                  8  2'Receiver Account :'
+     A            WRCVACC        8A  O  8 22COLOR(TRQ)
+     A                                  9  2'Receiver Name. . :'
+     A            WRCVNAM       20A  O  9 22COLOR(TRQ)
+     A                                 11  2'Amount . . . . . :'
+     A            WTRNAMT       15A  O 11 22COLOR(YLW)
+     A                                 13  2'F12=Cancel   Enter=Confirm'
+     A                                      COLOR(BLU)
+     A          R FUNDTFR
+     A*%%TS  SD  20260727  085448  deepsing3   REL-V7R5M0  5770-WDS
+     A                                      CA03(03 'Exit')
+     A                                      CF05(05 'Refresh')
+     A                                      OVERLAY
+     A                                  1  3'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DDATE          8A  O  2 18COLOR(TRQ)
+     A                                  2 54'BANKING MANAGEMENT SYSTEM'
+     A                                      COLOR(WHT)
+     A            DTIME          8A  O  2122COLOR(TRQ)
+     A                                  4  2'==================================-
+     A                                      ===================================-
+     A                                      ===================================-
+     A                                      ========================='
+     A                                      COLOR(PNK)
+     A            DUSERID       20A  O  3 18
+     A            DEMP           8A  O  3122
+     A            DTITLE        25A  O  3 54COLOR(YLW)
+     A            DSUBTITLE     25A  O  5 54COLOR(TRQ)
+     A                                      DSPATR(UL)
+     A                                  2  3'Date . . . . :'
+     A                                      COLOR(WHT)
+     A                                  2115'Time :'
+     A                                      COLOR(WHT)
+     A                                  3  3'Welcome User :'
+     A                                      COLOR(WHT)
+     A                                  3107'Employee Id  :'
+     A                                      COLOR(WHT)
+     A                                  8  7'Fund Transfer from account :'
+     A                                      COLOR(WHT)
+     A                                  8 53'Fund Transfer to account:'
+     A                                      COLOR(WHT)
+     A                                  8 96'Enter Amount :'
+     A                                      COLOR(WHT)
+     A                                 11 15'Verify Details'
+     A                                      COLOR(YLW)
+     A                                 14 15'SENDER DETAILS'
+     A                                      COLOR(PNK)
+     A                                 14 79'RECEIVER DETAILS'
+     A                                      COLOR(PNK)
+     A  91                             10 97'Insufficient Fund'
+     A  91                                  COLOR(RED)
+     A  91                                  DSPATR(RI)
+     A            TACCTNO        8A  B  8 37
+     A  31                                  DSPATR(RI)
+     A  31                                  DSPATR(PC)
+     A                                      DSPATR(UL)
+     A                                      COLOR(TRQ)
+     A            TTOACCT        8A  B  8 79
+     A  33                                  DSPATR(RI)
+     A  33                                  DSPATR(PC)
+     A                                      DSPATR(UL)
+     A                                      COLOR(TRQ)
+     A            TTRNAMT       15A  B  8111
+     A  32                                  DSPATR(RI)
+     A  38                                  DSPATR(PC)
+     A                                      DSPATR(UL)
+     A                                      COLOR(TRQ)
+     A                                 11 40'Transaction Id . . :'
+     A                                 11 79'Reference No . . :'
+     A            TRNID     R        O 11 61REFFLD(TRANPFR/TRNID *LIBL/TRANPF)
+     A                                      COLOR(TRQ)
+     A            TRNREF    R        O 11 98REFFLD(TRANPFR/TRNREF *LIBL/TRANPF)
+     A                                      COLOR(TRQ)
+     A                                 16 15'Customer Id. . . . :'
+     A                                      COLOR(WHT)
+     A            TSFRCUSID      8A  O 16 36
+     A                                 18 15'Name . . . . . . . :'
+     A                                      COLOR(WHT)
+     A            TSFRCUSNAM    20A  O 18 36
+     A                                 20 15'Account Status . . :'
+     A                                      COLOR(WHT)
+     A            TSFRACCSTS     8A  O 20 36
+     A                                 22 15'Account Type . . . :'
+     A                                      COLOR(WHT)
+     A            TSFRACCTYP    10A  O 22 36
+     A                                 24 15'Balance. . . . . . :'
+     A                                      COLOR(WHT)
+     A            TSFRACCBAL    15A  O 24 36
+     A                                 16 79'Customer Id. . . . :'
+     A                                      COLOR(WHT)
+     A            TRCVCUSID      8A  O 16100
+     A                                 18 79'Name . . . . . . . :'
+     A                                      COLOR(WHT)
+     A            TRCVCUSNAM    20A  O 18100
+     A                                 20 79'Account Status . . :'
+     A                                      COLOR(WHT)
+     A            TRCVACCSTS     8A  O 20100
+     A                                 22 79'Account Type . . . :'
+     A                                      COLOR(WHT)
+     A            TRCVACCTYP    10A  O 22100
+     A                                 24 79'Balance. . . . . . :'
+     A                                      COLOR(WHT)
+     A            TRCVACCBAL    15A  O 24100
+     A                                 19 61'-------->'
+     A                                      COLOR(TRQ)
+
+
+
+
+
+

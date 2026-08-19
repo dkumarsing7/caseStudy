@@ -1,0 +1,5 @@
+open pub400.com
+user deepsing21 Password123
+quote site namefmt 1
+put TESTFOLD.DSPF /QSYS.LIB/DEEPSING21.LIB/QDDSSRC.FILE/TESTFOLD.MBR
+quit

@@ -1,0 +1,13 @@
+                R USERPFR
+                  USRID          8A
+                  EMPID          8A
+                  USRPWD        20A
+                  USRROLE       15A
+                  SECQID         2A
+                  SECANS        30A
+                  USRSTS         1A
+                  USRLGNDT        L
+                  USRLGNTM        T
+                  USRCRTDT        L
+                  USRCRTBY       8A
+                K USRID
